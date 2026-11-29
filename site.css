@@ -1,0 +1,74 @@
+/* Shared site header and footer for every page on agentkodak.com.
+   Generated markup lives in tools/chrome.py. Everything here is prefixed .ak-
+   so it never collides with a page's own styles. */
+:root{--ak-ink:#0A0A0B;--ak-panel:#141312;--ak-panel2:#1C1A19;--ak-line:#2E2B29;--ak-paper:#F2EFE9;--ak-stone:#BDB7AD;--ak-red:#E0343F;--ak-red-dk:#C42833;--ak-red-lt:#FF6B74;
+--ak-display:"Oswald","Arial Narrow",Impact,sans-serif;--ak-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--ak-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.ak-chrome,.ak-chrome *{box-sizing:border-box}
+.ak-chrome{font-family:var(--ak-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-align:left;letter-spacing:normal;text-transform:none}
+.ak-chrome a{color:inherit;text-decoration:none}
+.ak-chrome img{max-width:100%;display:block}
+.ak-chrome button{font:inherit;color:inherit}
+.ak-skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ak-paper);color:var(--ak-ink)!important;padding:10px 14px;border-radius:6px;font-weight:600}
+.ak-skip:focus{top:12px}
+
+/* header */
+.ak-head{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--ak-line);color:var(--ak-paper);margin:0}
+.ak-bar{max-width:1200px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:28px}
+.ak-logo img{height:38px;width:auto}
+.ak-head nav.ak-nav{display:flex;align-items:center;gap:4px;margin-left:auto;width:auto;position:static;padding:0;height:auto;background:none;border:0;overflow:visible;white-space:nowrap}
+.ak-chrome a,.ak-chrome button{font-family:var(--ak-body);text-transform:none;letter-spacing:normal;margin:0}
+.ak-head .ak-nav>a,.ak-ddbtn{border:0;flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:8px;font-size:15px;font-weight:500;color:#E7E3DC;background:none;border:0;cursor:pointer;transition:background .15s,color .15s}
+.ak-nav>a:hover,.ak-ddbtn:hover,.ak-dd.open .ak-ddbtn{background:rgba(242,239,233,.08);color:#fff}
+.ak-nav>a[aria-current],.ak-ddbtn[data-current]{color:#fff;box-shadow:inset 0 -2px 0 var(--ak-red)}
+.ak-ddbtn svg{transition:transform .2s}
+.ak-dd{position:relative}
+.ak-dd.open .ak-ddbtn svg{transform:rotate(180deg)}
+.ak-ddpanel{position:absolute;top:calc(100% + 10px);left:-12px;width:380px;background:var(--ak-panel);border:1px solid var(--ak-line);border-radius:14px;padding:10px;box-shadow:0 24px 48px rgba(0,0,0,.45);display:none}
+.ak-dd.open .ak-ddpanel{display:block}
+.ak-tool{display:flex;gap:14px;align-items:flex-start;padding:12px;border-radius:10px;border:0;white-space:normal;flex:none}
+.ak-tool:hover,.ak-tool:focus-visible{background:var(--ak-panel2)}
+.ak-tool .ak-ic{flex:none;width:38px;height:38px;border-radius:9px;background:rgba(224,52,63,.14);color:var(--ak-red-lt);display:flex;align-items:center;justify-content:center}
+.ak-tool b{display:block;font-weight:600;font-size:15px;color:#fff}
+.ak-tool span{display:block;font-size:13.5px;color:var(--ak-stone);margin-top:2px}
+.ak-ddall{display:block;margin-top:6px;padding:12px;border-top:1px solid var(--ak-line);font-size:14px;font-weight:600;color:var(--ak-red-lt)}
+.ak-cta{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:8px;background:var(--ak-red);color:#fff!important;font-weight:600;font-size:15px;white-space:nowrap;transition:background .15s}
+.ak-cta:hover{background:var(--ak-red-dk)}
+.ak-menubtn{display:none;width:44px;height:44px;border-radius:8px;border:1px solid var(--ak-line);background:none;align-items:center;justify-content:center;cursor:pointer}
+.ak-mobile{border-top:1px solid var(--ak-line);padding:8px 24px 24px;max-height:calc(100vh - 68px);overflow:auto}
+.ak-mobile[hidden]{display:none}
+.ak-mobile h2{font-family:var(--ak-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ak-stone);font-weight:500;margin:18px 0 6px}
+.ak-mobile .ak-tool{padding:10px 0}
+.ak-mobile>a:not(.ak-tool):not(.ak-cta){display:block;padding:14px 0;border-bottom:1px solid var(--ak-line);font-size:18px;font-weight:600}
+.ak-mobile .ak-cta{display:flex;justify-content:center;margin-top:20px;height:50px;font-size:16px}
+@media(max-width:900px){.ak-nav,.ak-bar>.ak-cta{display:none}.ak-menubtn{display:inline-flex;margin-left:auto}.ak-bar{padding:0 16px;height:62px}.ak-logo img{height:34px}}
+
+/* sticky phone action */
+.ak-sticky{display:none;text-decoration:none}
+@media(max-width:700px){.ak-sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;height:54px;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:var(--ak-red);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s}
+.ak-sticky.ak-away{transform:translateY(90px)}
+body.ak-has-sticky{padding-bottom:78px}}
+
+/* footer */
+.ak-foot{background:var(--ak-ink);color:var(--ak-stone);border-top:1px solid var(--ak-line);margin:0;padding:64px 0 40px;font-size:15px}
+.ak-fwrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.ak-fgrid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
+.ak-fgrid h2{font-family:var(--ak-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ak-paper);font-weight:500;margin:0 0 14px}
+.ak-fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ak-fgrid a:hover{color:#fff;text-decoration:underline}
+.ak-signup p{margin:0 0 14px;color:var(--ak-stone);max-width:36ch}
+.ak-signup strong{display:block;font-family:var(--ak-display);font-size:26px;line-height:1.1;text-transform:uppercase;color:var(--ak-paper);margin-bottom:8px;font-weight:700}
+.ak-signup form{display:flex;gap:8px;flex-wrap:wrap;max-width:420px}
+.ak-signup input{flex:1 1 200px;min-width:0;height:48px;border-radius:8px;border:1px solid var(--ak-line);background:var(--ak-panel);color:#fff;padding:0 14px;font:inherit}
+.ak-signup input::placeholder{color:#8d877e}
+.ak-signup button{height:48px;padding:0 20px;border-radius:8px;border:0;background:var(--ak-red);color:#fff;font-weight:600;cursor:pointer}
+.ak-signup button:hover{background:var(--ak-red-dk)}
+.ak-signup .ak-note{font-size:13px;margin-top:10px;color:#9a948b}
+.ak-signup .ak-ok{color:var(--ak-paper);font-weight:600}
+.ak-fbottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:48px;padding-top:24px;border-top:1px solid var(--ak-line);font-size:13.5px;color:#9a948b}
+.ak-fbottom a{color:var(--ak-stone)}
+@media(max-width:900px){.ak-fgrid{grid-template-columns:1fr 1fr}.ak-signup{grid-column:1/-1}}
+@media(max-width:520px){.ak-foot{padding:48px 0 32px}.ak-fgrid{gap:32px 20px}}
+
+.ak-chrome :focus-visible{outline:2px solid var(--ak-red-lt);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.ak-chrome *,.ak-sticky{transition:none!important}}
+@media print{.ak-chrome{display:none!important}body.ak-has-sticky{padding-bottom:0}}

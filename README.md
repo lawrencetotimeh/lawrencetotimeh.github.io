@@ -1,6 +1,16 @@
-# lawrencetotimeh.com
+# agentkodak.com (served at lawrencetotimeh.com for now)
 
-Personal site. One page, no build step, no dependencies. Just `index.html`.
+Static site on GitHub Pages. No build server, no dependencies beyond Python 3.
+
+## How the site is put together
+
+- `site.css` + `site.js`: the shared header, footer, phone menu and email signup used on every page.
+  Site-wide settings (email, Web3Forms key, newsletter address, PayPal.me link) live at the top of `site.js`.
+- `tools/chrome.py`: the header and footer markup and the list of tools. Run `python3 tools/chrome.py`
+  after changing it to update the hand-made pages (About, Classroom, Public Servants, Stop Kit, Records, Playbook, On the Record).
+- `tools/build_v3.py`: generates Home, Tools, Book, Support, Justice for Nolan, Press, Websites, 404 and the
+  redirect pages for old addresses. Run `python3 tools/build_v3.py` after editing it. `v3.css` styles these pages.
+- Never create `PublicServants/` or `Publicservants/` files from a Mac: they are the same folder as `publicservants/`.
 
 ## Deploy on GitHub Pages
 

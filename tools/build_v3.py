@@ -3,328 +3,272 @@
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">'
-ICONS = '<link rel="icon" href="favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">'
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chrome import header, footer, icon, TOOLS, HEAD_LINKS, SITE, EMAIL
 
-def head(title, desc, canon, og="img/hero/image.jpg"):
+ICONS = '<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+
+def head(title, desc, canon, og="img/hero/image.jpg", ogtitle=None, ogdesc=None):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="https://lawrencetotimeh.com/{canon}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://lawrencetotimeh.com/{og}"><meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE}/{canon}">
+<meta property="og:title" content="{ogtitle or title}"><meta property="og:description" content="{ogdesc or desc}"><meta property="og:image" content="{SITE}/{og}"><meta property="og:url" content="{SITE}/{canon}"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0A0A0B">
 {ICONS}
-{FONTS}
-<link rel="stylesheet" href="v3.css">
+<!--ak:head-->{HEAD_LINKS}<!--/ak:head-->
+<link rel="stylesheet" href="/v3.css">
 <script data-goatcounter="https://agentkodak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head><body>'''
 
 def nav(active=""):
-    def a(href, label, key):
-        on = ' class="on"' if key == active else ""
-        return f'<li><a{on} href="{href}">{label}</a></li>'
-    return f'''<nav><div class="wrap"><a class="brand" href="index.html" aria-label="Agent Kodak: Lawrence Totimeh Jr., home"><img src="img/logo/agent-kodak-nav.png" alt="Agent Kodak" width="158" height="80" style="display:block;height:40px;width:auto"></a>
-<ul>{a("class/","Classroom","class")}{a("publicservants/","Public Servants","ps")}{a("act.html","Act","act")}{a("speaking.html","Speaking","speaking")}{a("about.html","About","about")}{a("events.html","Events","events")}{a("follow-the-money.html","Follow the Money","ftm")}</ul>
-<a class="btn red" href="contact.html">Book Lawrence</a></div></nav>
-<a class="givebar" href="#support-links"><span class="wrap"><span class="gb-t">Keep the lessons free</span><span class="gb-b">Support the work &rarr;</span><span class="gb-s">Cash App · PayPal · Zelle</span></span></a>'''
+    return header(active)
 
-FOOT = '''<footer><div class="wrap"><div><div class="mono"><a href="https://www.youtube.com/@AgentKodak" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/AgentKodak" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@AgentKodak" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/AgentKodak" target="_blank" rel="noopener">Facebook</a> · @AgentKodak</div><div style="margin-top:8px">I'm an educator, not an attorney. Nothing here is legal advice. · <a href="mailto:hello@lawrencetotimeh.com">hello@lawrencetotimeh.com</a> · <a href="contact.html#support">Support the work</a> · <a href="press.html">Press</a> · <a href="playbook/">Teen Playbook</a> · <a href="publicservants/">Public Servants</a></div></div><div class="mono">© <span id="yr">2026</span> Lawrence Totimeh Jr.</div></div></footer>
-<script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+REVEAL = '''<script>
+(function(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.rev').forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
 document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
-var cf=document.getElementById('bookForm');
-if(cf){cf.addEventListener('submit',function(e){e.preventDefault();var g=function(id){var el=document.getElementById(id);return el?el.value.trim():''};
-var subject='Booking: '+g('etype')+(g('name')?' — '+g('name'):'');
-var body='Name: '+g('name')+'\\nOrganization: '+g('org')+'\\nEmail: '+g('email')+'\\nEvent type: '+g('etype')+'\\nDate: '+g('date')+'\\nAudience size: '+g('size')+'\\n\\n'+g('message');
-window.location.href='mailto:hello@lawrencetotimeh.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)})}
-</script>
-</body></html>'''
+document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-id')+'?autoplay=1';f.title=b.getAttribute('aria-label');f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f)})});
+})();
+</script>'''
 
-JOIN = '''<section class="dark join"><div class="wrap rev">
-<div class="eyebrow">Join the community</div>
-<h2 style="margin-top:12px">Agents of Change,<br>fighting for human rights.</h2>
-<p class="lede muted">Learn the law. Document. Vote. Follow up. Never harass. Every like, every repost, every comment helps educate our community.</p>
-<div class="socials"><a href="https://www.youtube.com/@AgentKodak" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/AgentKodak" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@AgentKodak" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/AgentKodak" target="_blank" rel="noopener">Facebook</a></div>
-<p class="share"><span class="muted">Share this page:</span> <button type="button" class="sharelink" id="shareLink" data-base="agentkodak.com">agentkodak.com</button></p>
-<script>(function(){var b=document.getElementById('shareLink');if(!b)return;var p=location.pathname.replace(/[/]index[.]html$/,'/').replace(/[.]html$/,'').replace(/[/]$/,'');if(p==='/index')p='';var t=b.getAttribute('data-base')+p;b.textContent=t;b.addEventListener('click',function(){var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent=t},1800)};if(navigator.clipboard){navigator.clipboard.writeText('https://'+t).then(done,function(){prompt('Share link','https://'+t)})}else{prompt('Share link','https://'+t)}})})();</script>
-<div class="support rev" id="support-links"><div class="eyebrow">Support the work</div>
-<p class="muted">Everything here is free and stays that way. If a lesson helped you, you can back the work directly.</p>
-<div class="cta"><a class="btn ghost" href="https://cash.app/$AgentKodak" target="_blank" rel="noopener">Cash App · $AgentKodak</a><a class="btn ghost" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=ikonicshots@gmail.com" target="_blank" rel="noopener">PayPal</a><button class="btn ghost zelle" type="button" data-email="Lawrence.Totimeh@gmail.com">Zelle · copy email</button></div>
-</div>
-</div></section>
-<script>document.querySelectorAll('.zelle').forEach(function(b){var l=b.textContent;b.addEventListener('click',function(){var e=b.getAttribute('data-email');var done=function(){b.textContent='Copied: '+e;setTimeout(function(){b.textContent=l},2500)};if(navigator.clipboard){navigator.clipboard.writeText(e).then(done,function(){prompt('Zelle email',e)})}else{prompt('Zelle email',e)}})});</script>'''
+def FOOTER(sticky=False):
+    return footer(sticky) + REVEAL + "\n</body></html>"
+
+FOOT = FOOTER()
+JOIN = ""
 
 HOME_LD = '<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://lawrencetotimeh.com/#person", "name": "Lawrence Totimeh Jr.", "alternateName": ["Lawrence Kwame Totimeh Jr.", "Lawrence Totimeh", "Agent Kodak", "AgentKodak"], "url": "https://lawrencetotimeh.com/", "image": "https://lawrencetotimeh.com/img/hero/image.jpg", "description": "Lawrence Totimeh Jr., known as Agent Kodak, is a U.S. Army combat veteran, program coordinator and civic educator. He teaches everyday people how power works, how to get answers in writing, and how to hold the people they elect accountable. He holds an M.S. from Virginia State University and is a TEDx speaker.", "jobTitle": ["Civic educator", "Program coordinator", "Social justice advocate", "Public speaker"], "birthPlace": {"@type": "Place", "name": "Newark, New Jersey"}, "homeLocation": {"@type": "Place", "name": "Washington, D.C. area"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Virginia State University"}, "memberOf": {"@type": "Organization", "name": "Life Reign", "url": "https://lifereigndc.org/"}, "founder": {"@type": "Organization", "name": "Liberia Forward", "url": "https://www.liberiaforward.org/"}, "knowsAbout": ["Civic education", "Know your rights", "Public records", "Police accountability", "Social justice", "Government accountability"], "sameAs": ["https://www.youtube.com/@AgentKodak", "https://www.instagram.com/AgentKodak", "https://www.tiktok.com/@AgentKodak", "https://www.facebook.com/AgentKodak", "https://www.linkedin.com/in/sgttotimeh/", "https://www.liberiaforward.org/lawrence-totimeh", "https://www.youtube.com/watch?v=qIvFzfNngaw"]}, {"@type": "WebSite", "@id": "https://lawrencetotimeh.com/#website", "url": "https://lawrencetotimeh.com/", "name": "Lawrence Totimeh Jr. · Agent Kodak", "alternateName": "agentkodak.com", "publisher": {"@id": "https://lawrencetotimeh.com/#person"}, "inLanguage": "en"}]}</script>'
 PRESS_LD = '<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://lawrencetotimeh.com/press.html", "mainEntity": {"@id": "https://lawrencetotimeh.com/#person"}}</script>'
 WEB_LD = '<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "One-page websites for small businesses", "provider": {"@id": "https://lawrencetotimeh.com/#person", "@type": "Person", "name": "Lawrence Totimeh Jr."}, "areaServed": "United States", "url": "https://lawrencetotimeh.com/websites.html", "offers": {"@type": "Offer", "price": "500", "priceCurrency": "USD", "description": "The Launch package: a one-page website"}}</script>'
 
 def yt(id_, title):
-    return f'<iframe src="https://www.youtube-nocookie.com/embed/{id_}" title="{title}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
+    return (f'<div class="ytw"><button class="yt" type="button" data-id="{id_}" aria-label="Play video: {title}">'
+            f'<img src="https://i.ytimg.com/vi/{id_}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">'
+            f'<span class="pb"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></button></div>')
 
 # ---------------- HOME ----------------
-home = head("Lawrence Totimeh Jr. (Agent Kodak) · Civic Educator",
-            "Combat veteran, program coordinator and civic educator. Learn how power works, find your public servants, get answers in writing, and hold the people you elect accountable.", "").replace('<meta property="og:title" content="Lawrence Totimeh Jr. (Agent Kodak) · Civic Educator"><meta property="og:description" content="Combat veteran, program coordinator and civic educator. Learn how power works, find your public servants, get answers in writing, and hold the people you elect accountable.">', '<meta property="og:title" content="The power of the people is greater than the people in power."><meta property="og:description" content="Find your public servants, save them in your phone, and track what they promised. Civic education from Lawrence Totimeh Jr. (Agent Kodak).">').replace("</head>", HOME_LD + "</head>") + nav("home") + f'''
+LESSONS = [  # School of Law, in order (playlist PLS3fOn-lOHhs)
+    ("oriWYFQN414", "Lesson 1", "No charges. No answers. Where we are"),
+    ("DJh7g3wODFE", "Lesson 2", "No charges doesn't mean no court: the civil lawsuit"),
+    ("YhJ-_J3wDDs", "Lesson 3", "What if they got new phones? Discovery"),
+    ("DpazakdMzKM", "Lesson 4", "Why wasn't anybody charged? Probable cause"),
+    ("-7KP9LSxC3Q", "Lesson 5", "New evidence and a new grand jury"),
+    ("zKU3zLm7SJs", "Lesson 6 · Part 1", "The federal path: the three doors"),
+    ("KnF-P05Y96k", "Lesson 6 · Part 2", "Where the feds at? Who knocked"),
+    ("PRJ1wK_wpeA", "Lesson 6 · Part 3", "A “no” with no reason isn't allowed"),
+    ("r8bkd_yQsOQ", "Lesson 7 · Part 1", "Who's connected to who in Mississippi?"),
+]
+PLAYLIST = "https://www.youtube.com/playlist?list=PLS3fOn-lOHhs"
+
+def toolcards(feature_first=True, long=False):
+    out = []
+    for n, (h, i, t, d, key) in enumerate(TOOLS):
+        feat = " feature" if (feature_first and n == 0) else ""
+        go = {"ps": "Find yours", "stop": "Open the Stop Kit", "records": "Start a request", "playbook": "Pick your state"}[key]
+        out.append(f'<a class="toolcard{feat}" href="{h}" data-goal="card-{key}"><span class="ic">{icon(i, 24)}</span><h3>{t}</h3><p>{TOOL_LONG[key] if long else d}</p><span class="go">{go} {icon("arrow", 18)}</span></a>')
+    return "".join(out)
+
+TOOL_LONG = {
+    "ps": "Type your address once. See your U.S. representative, both senators, your governor and your state legislators, and in many places your mayor and local officials. Save them all to your phone in one tap. English and Spanish.",
+    "stop": "Five rules for any police stop, what to say, and answers to the questions teens actually ask. Then write a Stop Report while it's fresh. Built for Mississippi, D.C., Maryland and Virginia.",
+    "records": "Type your info once and get public records requests in your own words, ready to send from your own email. Learn what happens next and how long they have to answer.",
+    "playbook": "Step-by-step sheets for a driver's license, a first job, a state ID, taxes, a bank account and turning 18. Pick your state, download the PDF, and hand it to your parent.",
+}
+
+def lesson_card(vid, label, title):
+    return f'<div class="lesson">{yt(vid, label + ": " + title)}<div class="t"><small>{label}</small><b>{title}</b></div></div>'
+
+SEEN = '''<div class="seen" aria-label="As seen in"><div class="wrap"><div class="logos"><span class="eyebrow">As seen in</span><span class="serif">Los Angeles Times</span><span class="serif">The New York Times</span><span class="sans">ESPN</span><span class="sans">TED<span style="color:#FF4450">x</span> speaker</span></div>
+<div class="nums"><span><b>2.2M+</b>views</span><span><b>35K+</b>followers</span></div></div></div>'''
+
+home = head("Agent Kodak · Free civic tools and lessons from Lawrence Totimeh Jr.",
+            "Find your public servants, know your rights in a police stop, and get answers in writing. Free civic tools and lessons from Lawrence Totimeh Jr. (Agent Kodak), combat veteran and civic educator.", "",
+            ogtitle="The power of the people is greater than the people in power.",
+            ogdesc="Free civic tools: find your public servants, know your rights in a police stop, and get answers in writing.").replace("</head>", HOME_LD + "</head>") + nav("home") + f'''
 <section class="hero dark"><div class="wrap">
 <div>
-<div class="eyebrow">Agent Kodak · Social justice advocate · Speaker · Civic educator · Combat veteran</div>
-<h1 style="margin-top:14px;text-wrap:balance"><span class="l" style="white-space:normal;text-wrap:balance">The power of the people</span> <span class="l" style="white-space:normal;text-wrap:balance">is greater than</span> <span class="l" style="white-space:normal;text-wrap:balance"><span class="red">the people in power.</span></span></h1>
-<p class="mission" style="margin:20px 0 0;font-size:22px;font-weight:700;color:#fff;line-height:1.3">We voted. Now we hold them accountable.</p>
-<p class="sub" style="margin-top:12px">Find your public servants. Save them in your phone. Track what they promised, and check in until they deliver.</p>
-<p class="lede">I'm a combat veteran, program coordinator, and civic educator. I teach everyday people how power works, how to get answers in writing, and how to hold the people they elect accountable.</p>
-<div class="cta"><a class="btn red" href="publicservants/">Find Your Public Servants</a><a class="btn ghost" href="class/">Enter the Classroom</a></div>
-<p style="margin:14px 0 0;font-size:15px"><a href="contact.html" style="color:var(--paper)">Book a talk &rarr;</a></p>
-<div class="chips"><span class="chip">U.S. Army · Iraq</span><span class="chip">M.S., Virginia State</span><span class="chip">10+ yrs educator</span><a class="chip" href="https://www.youtube.com/watch?v=qIvFzfNngaw" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">TEDx speaker &#8599;</a></div>
+<div class="eyebrow">Agent Kodak &middot; Free civic tools</div>
+<h1>The power of the people is greater than <span class="red">the people in power.</span></h1>
+<p class="sub">Find out who represents you, know your rights in a police stop, and get answers in writing. Free tools and lessons from a combat veteran and civic educator.</p>
+<div class="cta"><a class="btn red" href="/publicservants/" data-goal="hero-find">{icon("people")} Find your public servants</a><a class="btn ghost" href="/tools/">See all free tools</a></div>
+<p style="margin-top:22px;font-size:15px;color:var(--stone)">Booking a speaker? <a href="/book/" class="textlink">Book Lawrence {icon("arrow", 16)}</a></p>
 </div>
-<div class="photo"><img src="img/march/nolan-dc-2026-claire-megaphone.jpg" alt="Lawrence Totimeh Jr. with a megaphone raised, leading chants at the Justice for Nolan Wells march in Washington, D.C." width="801" height="1205" style="object-position:50% 30%;filter:none" fetchpriority="high"><div class="tag">Photo: @c.l.a.i.r.e.s.a.v.a.r.y</div></div>
+<div class="photo"><img src="img/march/nolan-dc-2026-claire-megaphone.jpg" alt="Lawrence Totimeh Jr. with a megaphone raised, leading chants at the Justice for Nolan Wells march in Washington, D.C." width="801" height="1205" fetchpriority="high"><span class="tag">Photo: @c.l.a.i.r.e.s.a.v.a.r.y</span></div>
+</div></section>
+{SEEN}
+
+<section class="lt" id="tools"><div class="wrap">
+<div class="sec-head rev"><div><div class="eyebrow">Free tools &middot; no sign-up</div><h2 style="margin-top:10px">Pick what you need</h2></div><a class="textlink" href="/tools/">All tools {icon("arrow", 18)}</a></div>
+<div class="toolgrid rev">{toolcards()}</div>
 </div></section>
 
 <section class="light"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">The accountability cycle</div><h2 style="margin-top:8px">Democracy is a project, and you are the manager.</h2></div></div>
-<div class="steps rev" style="grid-template-columns:repeat(4,1fr)">
-<div class="step"><div class="n">01</div><h3>Know them</h3><p class="muted">Type your address. Save every public servant to your phone.</p><p style="margin-top:12px"><a class="btn red" href="publicservants/">Find yours</a></p></div>
-<div class="step"><div class="n">02</div><h3>Write down the promise</h3><p class="muted">Screenshot what they said they'd do. That's your baseline.</p></div>
-<div class="step"><div class="n">03</div><h3>Check in</h3><p class="muted">Find their town hall. Every month or every three months, ask: "You said this. Where are we?"</p></div>
-<div class="step"><div class="n">04</div><h3>Decide</h3><p class="muted">If they deliver, rehire them. If they don't, replace them.</p></div>
-</div>
-<p class="muted rev" style="margin-top:22px;font-size:15px"><i>Plan. Vote. Monitor. Evaluate. Repeat.</i></p>
+<div class="sec-head rev"><div><div class="eyebrow">The accountability cycle</div><h2 style="margin-top:10px">Democracy is a project, and you are the manager.</h2></div><a class="btn red" href="/publicservants/">Start step 1</a></div>
+<ol class="steps rev">
+<li class="step"><div class="n">01</div><h3>Know them</h3><p>Type your address. Save every public servant to your phone.</p></li>
+<li class="step"><div class="n">02</div><h3>Write down the promise</h3><p>Screenshot what they said they'd do. That's your baseline.</p></li>
+<li class="step"><div class="n">03</div><h3>Check in</h3><p>Go to their town hall every month or every three months and ask: "You said this. Where are we?"</p></li>
+<li class="step"><div class="n">04</div><h3>Decide</h3><p>If they deliver, rehire them. If they don't, replace them.</p></li>
+</ol>
 </div></section>
 
-<section class="dark" id="series"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Watch the series</div><h2 style="margin-top:8px">Learn it. Then use it.</h2></div></div>
-<div class="cards3 rev">
-<div class="pkg"><div class="eyebrow">Coming soon</div><h3 style="margin:10px 0 12px">We Paid For That</h3><p class="muted">Our tax dollars built it. So why are we paying twice? Receipts on drug prices, stadiums, data centers and more.</p></div>
-<div class="pkg"><div class="eyebrow">Series</div><h3 style="margin:10px 0 12px">Nolan Wells School of Law</h3><p class="muted">How a death investigation works, what the records show, and how to ask for answers in writing.</p><div class="cta" style="margin-top:20px"><a class="btn ghost" href="https://www.youtube.com/playlist?list=PLS3fOn-lOHhs" target="_blank" rel="noopener">Start the lessons</a></div></div>
-<div class="pkg"><div class="eyebrow">Campaign</div><h3 style="margin:10px 0 12px">On the Record for Nolan</h3><p class="muted">One letter to your representative and both senators. Yes, no or silent.</p><div class="cta" style="margin-top:20px"><a class="btn red" href="class/ontherecord/">Send the letter</a></div></div>
-</div>
+<section class="dark" id="nolan"><div class="wrap split">
+<div class="rev"><div class="eyebrow red">Featured case</div><h2 style="margin-top:12px">Justice for Nolan</h2>
+<p class="lede muted" style="margin-top:20px">One young man's death. One family still waiting for answers. Lesson by lesson, we use the public record to show how a death investigation works, where it breaks down, and how to ask for answers in writing.</p>
+<div class="cta" style="margin-top:30px"><a class="btn red" href="/nolan/">Go to the case hub</a><a class="btn ghost" href="/class/ontherecord/">Send the letter</a></div>
+<p class="note" style="margin-top:20px">Lawrence is an educator, not an attorney. These lessons are not legal advice.</p></div>
+<div class="rev">{lesson_card(*LESSONS[0])}</div>
 </div></section>
 
-<section class="dark" id="lessons" style="border-top:1px solid var(--line)"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Case study</div><h2 style="margin-top:8px">Nolan Wells School of Law</h2></div></div>
-<p class="lede muted rev">One young man's death. One family still waiting for answers. Lesson by lesson, we use the public record to show how a death investigation works, where it breaks down, and how to ask for answers in writing.</p>
-<div class="lessons rev" style="margin-top:36px">
-<div class="lesson"><div class="shell">{yt("r8bkd_yQsOQ","Lesson 7, Part 1: Who's connected to who in Mississippi?")}</div><div class="t">Lesson 7 · Part 1<b>Who's connected to who in Mississippi?</b></div></div>
-<div class="lesson"><div class="shell">{yt("PRJ1wK_wpeA","Lesson 6, Part 3: A no with no reason isn't allowed")}</div><div class="t">Lesson 6 · Part 3<b>A "no" with no reason isn't allowed</b></div></div>
-<div class="lesson"><div class="shell">{yt("KnF-P05Y96k","Lesson 6, Part 2: Where the feds at? Who knocked")}</div><div class="t">Lesson 6 · Part 2<b>Where the feds at? Who knocked</b></div></div>
-</div>
-<div class="cta rev" style="margin-top:22px"><a class="btn red" href="class/">Start the lessons</a><a class="btn ghost" href="class/ontherecord/">Send the letter</a></div>
-<p class="muted rev" style="margin-top:14px;font-size:14px">The three newest lessons are above. Every video, in order, is in the <a href="https://www.youtube.com/playlist?list=PLS3fOn-lOHhs" target="_blank" rel="noopener">playlist on YouTube</a>. Lawrence is an educator, not an attorney. These lessons are not legal advice.</p>
+<section class="light"><div class="wrap split">
+<a class="media r169 rev" href="/class/" style="border:1px solid var(--ltline)"><img src="img/classroom.jpg" alt="The Classroom: an interactive map of who holds the levers in Jackson County, Mississippi" loading="lazy" style="object-position:0 0"></a>
+<div class="rev"><div class="eyebrow">The Classroom &middot; for students and teachers</div><h2 style="margin-top:12px">See who holds the levers</h2>
+<p class="lede muted" style="margin-top:18px">Every office, every connection, every source. An interactive map of one Mississippi county, with lessons, a timeline, a quiz and free lesson kits for teachers.</p>
+<div class="cta" style="margin-top:28px"><a class="btn red" href="/class/">Explore the map</a><a class="btn ghost" href="/class/#teachers">Teacher kits</a></div></div>
 </div></section>
 
-<section class="dark classroom panelbg" id="class" style="border-top:1px solid var(--line)"><div class="wrap">
-<a class="shot rev" href="class/"><img src="img/classroom.jpg" alt="The Classroom: Who Holds the Levers in Jackson County, MS" loading="lazy"></a>
-<div class="rev">
-<div class="eyebrow">The Classroom · <span class="gold">civic education and tools for teachers</span></div>
-<h2 style="margin:10px 0 18px">See who holds the levers</h2>
-<p class="lede muted">Every office, every connection, every source. An interactive map of one Mississippi county, six lessons, the timeline and the gaps. Free, for everyone. <a href="class/#teachers">Lesson kits for teachers</a>.</p>
-<div class="cta" style="margin-top:30px"><a class="btn red" href="class/">Explore the map</a></div>
-</div>
-</div></section>
+<section class="dark panelbg"><div class="wrap">
+<div class="split rev" style="align-items:end;margin-bottom:44px"><h2>From Trayvon to George Floyd to Nolan Wells. <span style="color:#FF4450">The tools have grown.</span></h2>
+<p class="muted">For more than a decade, Lawrence has documented on the street and taught in the classroom. In Los Angeles on May 29, 2020, his photo led the <a href="https://enewspaper.latimes.com/infinity/article_share.aspx?guid=488bfc92-522a-47c3-af19-0da51f0909b4" target="_blank" rel="noopener">Los Angeles Times investigation</a> into police tactics at the George Floyd protests.</p></div>
+<div class="frames rev">
+<figure><img src="img/action1/image.jpg" alt="Lawrence face to face with a police line at the 2020 protests in Los Angeles" loading="lazy"><figcaption><b>Los Angeles Times</b> &middot; lead photo, May 29, 2020</figcaption></figure>
+<figure><img src="img/action2/image.jpg" alt="Lawrence marching with a raised fist, as posted by The New York Times" loading="lazy" style="object-position:50% 38%"><figcaption><b>The New York Times</b> &middot; 2020</figcaption></figure>
+<figure><img src="img/action3/image.jpg" alt="Lawrence at a police line, as aired on ESPN's First Take" loading="lazy" style="object-position:50% 40%"><figcaption><b>ESPN First Take</b> &middot; 2020</figcaption></figure>
+</div></div></section>
 
+<section class="lt"><div class="wrap split wide-l">
+<div class="rev"><div class="eyebrow">Speaking, workshops &amp; hosting</div><h2 style="margin-top:12px">Bring this to your room</h2>
+<p class="lede muted" style="margin-top:18px">Four interactive talks for people who were never taught civics, for HBCUs, high schools, churches, veteran groups and community organizations. Lawrence also hosts festivals, conferences and panels across the DMV.</p>
+<ul class="list"><li>Democracy Is a Project, and You Are the Manager</li><li>Documentation Beats Conversation</li><li>We Paid For That</li><li>A Case Study: Nolan Xavier Wells</li></ul>
+<div class="cta" style="margin-top:30px"><a class="btn red" href="/book/">Book Lawrence</a><a class="btn ghost" href="/book/#hosting">Hosting &amp; events</a></div></div>
+<div class="media r45 rev"><img src="img/about-hosting.jpg" alt="Lawrence on the mic at an outdoor event" loading="lazy" width="1400" height="1749" style="object-position:50% 25%"></div>
+</div></section>
+''' + FOOTER(sticky=True)
+
+# ---------------- TOOLS HUB ----------------
+tools_hub = head("Free civic tools · Agent Kodak", "Free tools for everyday people: find and save your public servants, know your rights in a police stop, send public records requests, and the Teen Playbook for all 50 states.", "tools/") + nav("tools") + f'''
+<section class="dark pagehero"><div class="wrap">
+<div class="eyebrow">Free tools &middot; no sign-up &middot; no email gate</div>
+<h1>Tools for everyday people</h1>
+<p class="lede">Built to be used on your phone, in the moment you need them. Every tool is free, with no sign-up.</p>
+</div></section>
+<section class="lt"><div class="wrap">
+<div class="toolgrid">{toolcards(feature_first=False, long=True)}</div>
+</div></section>
 <section class="light"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Proof · verified numbers only</div><h2 style="margin-top:8px">Over 2.2 million views in 2026</h2></div></div>
-<div class="proof rev" style="grid-template-columns:1.4fr 1fr 1fr 1fr">
-<div class="card"><div class="v">1M+</div><div class="l">views on Facebook</div></div>
-<div class="card"><div class="v">960K+</div><div class="l">views on Instagram</div></div>
-<div class="card"><div class="v">219K+</div><div class="l">views on TikTok</div></div>
-<div class="card"><div class="v">35,000+</div><div class="l">followers across Facebook, Instagram, TikTok and YouTube</div></div>
+<div class="sec-head"><div><div class="eyebrow">Also free</div><h2 style="margin-top:10px">Learn it, then use it</h2></div></div>
+<div class="toolgrid">
+<a class="toolcard" href="/class/"><span class="ic">{icon("map", 24)}</span><h3>The Classroom map</h3><p>Who holds the levers in Jackson County, Mississippi: every office, every connection, every source.</p><span class="go">Explore the map {icon("arrow", 18)}</span></a>
+<a class="toolcard" href="/nolan/#lessons"><span class="ic">{icon("play", 24)}</span><h3>School of Law lessons</h3><p>A death investigation explained from the public record, one short video at a time.</p><span class="go">Start with Lesson 1 {icon("arrow", 18)}</span></a>
+<a class="toolcard" href="/class/#teachers"><span class="ic">{icon("book", 24)}</span><h3>Teacher kits</h3><p>Student guides for middle and high school, teacher guides with answer keys, and the Stop Kit packet. Printable, no devices needed.</p><span class="go">Get the kits {icon("arrow", 18)}</span></a>
+<a class="toolcard" href="/class/ontherecord/"><span class="ic">{icon("mail", 24)}</span><h3>On the Record for Nolan</h3><p>One letter to your House member and both senators. Yes, no or silent.</p><span class="go">Send the letter {icon("arrow", 18)}</span></a>
+</div></div></section>
+''' + FOOT
+
+# ---------------- BOOK ----------------
+TALKS = [
+    ("Democracy Is a Project, and You Are the Manager", "The accountability cycle in plain language. Know your public servants, write down what they promised, check in, and decide whether they keep the job. Audiences leave with every official saved in their phone.", "High schools, colleges, churches, community groups."),
+    ("Documentation Beats Conversation", "How to get answers in writing: public records requests, written complaints and letters to officials. Real examples of agencies answering paper when they ignored phone calls.", "Community organizations, advocacy groups, students."),
+    ("We Paid For That", "Our tax dollars built it, so why are we paying twice? Drug prices, stadiums, data centers and corporate deals, with the receipts, and what to ask the people who approved them.", "Colleges, civic and labor groups, conferences."),
+    ("A Case Study: Nolan Xavier Wells", "How a death investigation works, step by step, and where it can break down. Built from public records. Questions, not accusations.", "Law and criminal justice classes, HBCUs, community forums."),
+]
+talks_html = "".join(f'<div class="talk"><h3>{t}</h3><p>{d}</p><p class="leave"><b>Best for:</b> {b}</p></div>' for t, d, b in TALKS)
+
+book = head("Book Lawrence · Talks, workshops and hosting · Agent Kodak", "Book Lawrence Totimeh Jr. (Agent Kodak) for a civic education talk, workshop, classroom series, panel, or to host your event. Schools, HBCUs, churches, veteran groups and community organizations.", "book/", "img/events-panel.jpg") + nav("book") + f'''
+<section class="dark pagehero two-col"><div class="wrap">
+<div><div class="eyebrow">Book Lawrence</div>
+<h1>Bring this to your room</h1>
+<p class="lede">Civic education talks and workshops for people who were never taught civics, and a host who runs the room. Tell me about your group and your date, and I'll reply within two business days.</p>
+<div class="cta"><a class="btn red" href="#request" data-goal="book-top">Request a date</a><a class="btn ghost" href="/speaker-sheet.pdf">Speaker sheet (PDF)</a></div></div>
+<div class="photo" style="height:auto;aspect-ratio:4/5"><img src="/img/march/nolan-dc-2026-claire-portrait.jpg" alt="Lawrence Totimeh Jr. holding a megaphone at the Justice for Nolan Wells march in Washington, D.C." width="900" height="1353" style="object-position:50% 0"><span class="tag">Photo: Claire Savary</span></div>
+</div></section>
+
+<section class="light" id="talks" style="padding-bottom:72px"><div class="wrap">
+<nav class="tabs" aria-label="Booking options"><a class="on" href="#talks">Talks &amp; workshops</a><a href="#hosting">Hosting &amp; events</a><a href="#request">Request a date</a></nav>
+<div class="sec-head" style="margin-top:44px"><div><div class="eyebrow">Four talks</div><h2 style="margin-top:10px">Interactive, and adaptable for teens or adults</h2></div></div>
+<div class="talks">{talks_html}</div>
+<div class="cards3" style="margin-top:20px">
+<div class="pkg"><h3>Who it's for</h3><ul class="list" style="margin-top:14px"><li>HBCUs and colleges</li><li>High schools and middle schools</li><li>Churches</li><li>Veteran groups</li><li>Community organizations</li></ul></div>
+<div class="pkg"><h3>How it runs</h3><ul class="list" style="margin-top:14px"><li>Keynote, 45 to 60 minutes</li><li>Workshop, 90 minutes to half a day</li><li>Classroom series, multiple sessions</li><li>Virtual or in person</li></ul></div>
+<div class="pkg"><h3>Where he's spoken</h3><ul class="list" style="margin-top:14px"><li>TEDxSinkor, Monrovia</li><li>Smithsonian NMAAHC</li><li>Virginia State University</li><li>Marymount University</li><li>Alain LeRoy Locke High School, graduation 2020</li></ul></div>
 </div>
-<p class="muted" style="font-size:14px;margin-top:14px">Every lesson and every document is free, with no email gate.</p>
 </div></section>
 
-<section class="light lt" id="playbook"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">New · free for teens and parents · all 50 states + D.C.</div><h2 style="margin-top:8px">The Teen Playbook</h2></div></div>
-<p class="lede muted rev">Step-by-step sheets for the things teens want to do and need to do: a driver's license, a first job, a state ID, taxes, a bank account, turning 18 and more. Pick your state, download the PDF, and hand it to your parent. Print it at your public library.</p>
-<div class="cta rev" style="margin-top:26px"><a class="btn red" href="playbook/">Open the Teen Playbook</a></div>
-</div></section>
-
-<section class="light" id="websites"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">New · website services</div><h2 style="margin-top:8px">Need a website for your business?</h2></div></div>
-<p class="lede muted rev">I build clean one-page sites for new and small businesses. Answer 10 questions, and I'll send you a free mockup of your site. You only pay if you want to move forward.</p>
-<div class="cta rev" style="margin-top:26px"><a class="btn red" href="websites.html#start">Get a free mockup</a><a class="btn ghost" href="websites.html" style="color:var(--ink);border-color:var(--ink)">How it works</a></div>
-</div></section>
-
-<section class="dark action" id="action"><div class="wrap">
-<div class="cols rev">
-<div><div class="eyebrow">Agent Kodak in action</div>
-<p class="lineage" style="margin-top:12px">From Trayvon Martin to Breonna Taylor to George Floyd to Nolan Xavier Wells. <span>The fight has stayed the same. The tools have grown.</span></p></div>
-<div><p class="muted">Lawrence has stood up for civil and human rights for more than a decade. In the classroom, he teaches his students what injustice looks like and equips them to push back: writing, data collection, storytelling, photography, videography, civic apparel, and more.</p>
-<p class="muted" style="margin-top:14px">On the street, he documents. Los Angeles, May 29, 2020: his photo led the <a href="https://enewspaper.latimes.com/infinity/article_share.aspx?guid=488bfc92-522a-47c3-af19-0da51f0909b4" target="_blank" rel="noopener">Los Angeles Times investigation</a> into police tactics at the George Floyd protests. The New York Times ran images of him marching. ESPN aired the footage.</p></div>
+<section class="dark" id="hosting"><div class="wrap">
+<div class="split" style="align-items:start">
+<div><div class="eyebrow">Hosting &amp; events</div><h2 style="margin-top:10px">The host who runs the room</h2>
+<p class="lede muted" style="margin-top:18px">The DJ runs the music. He runs the room: grand entrances, toasts, transitions, timelines and the energy in between. Festivals, conferences, panels, weddings, banquets and community events across the DMV, solo or with DMV City Slickerz.</p></div>
+<div class="stages" style="margin-top:0"><span>Smithsonian NMAAHC</span><span>George Mason University</span><span>Woolly Mammoth Theatre Co.</span><span>National Harbor</span><span>H Street Festival</span><span>DC Dept. of Human Services</span><span>Chocolate City Lit Fest</span><span>Virginia State University &middot; PG Alumni</span><span>Edith P. Wright Breast Cancer Foundation</span><span>Ivy Vine Charities</span><span>BARD DC</span><span>Love On The Lot</span><span>NE Summer Nights &middot; Langdon Park</span><span>Art All Night</span></div>
 </div>
-<div class="grid rev">
-<div class="frame"><img src="img/action1/image.png" alt="Lawrence face to face with a police line at the 2020 protests in Los Angeles" loading="lazy"><div class="cap">LA Times lead photo · May 29, 2020</div></div>
-<div class="frame"><img src="img/action2/image.jpg" alt="Lawrence marching with a raised fist, as posted by The New York Times" style="object-position:50% 38%" loading="lazy"><div class="cap">The New York Times · 2020</div></div>
-<div class="frame"><img src="img/action3/image.jpg" alt="Lawrence at a police line, as aired on ESPN's First Take" style="object-position:50% 40%" loading="lazy"><div class="cap">ESPN First Take · 2020</div></div>
+<div class="cards3" style="margin-top:44px">
+<div class="pkg"><div class="eyebrow">The Host</div><ul class="list" style="margin-top:6px"><li>Private parties, banquets and community events</li><li>One prep call before the event</li><li>Up to 3 hours of coverage</li><li>He runs the mic, the timeline and the energy</li></ul></div>
+<div class="pkg hot"><div class="tagline">Most booked</div><div class="eyebrow" style="margin-top:6px">The Wedding Host</div><ul class="list" style="margin-top:6px"><li>Planning call with the couple</li><li>Full run of show and timeline</li><li>Name pronunciations, grand entrance, toasts and transitions</li><li>Coordination with your DJ</li><li>Up to 5 hours of reception coverage</li></ul></div>
+<div class="pkg"><div class="eyebrow">The Full Day</div><ul class="list" style="margin-top:6px"><li>Everything in The Wedding Host</li><li>Rehearsal attendance and ceremony support</li><li>Extended coverage into the after-party</li><li>Your day, carried start to finish</li></ul></div>
 </div>
-<div class="frame rev" style="margin-top:18px"><img src="img/march/nolan-dc-2026.jpg" alt="Marchers at Freedom Plaza in Washington, D.C. carrying Justice for Nolan Wells signs, led by a man with a megaphone" style="object-position:50% 45%" loading="lazy" width="1078" height="802"><div class="cap">March for Nolan · D.C. · Nov. 1, 2026 · Organizer: Tyler · Photo: @therealchancemeeting</div></div>
 </div></section>
 
-<section class="light lt" id="speaking"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Speaking &amp; workshops</div><h2 style="margin-top:8px">Four talks. Built for people who were never taught civics.</h2></div><a class="btn red" href="contact.html">Book Lawrence</a></div>
-<div class="talks rev">
-<div class="talk"><h3>Democracy Is a Project, and You Are the Manager</h3><p>The accountability cycle in plain language. Know your public servants, write down what they promised, check in, and decide whether they keep the job. Audiences leave with every official saved in their phone.</p><p class="leave"><b>Best for:</b> High schools, colleges, churches, community groups.</p></div>
-<div class="talk"><h3>Documentation Beats Conversation</h3><p>How to get answers in writing: public records requests, written complaints and letters to officials. Real examples of agencies answering paper when they ignored phone calls.</p><p class="leave"><b>Best for:</b> Community organizations, advocacy groups, students.</p></div>
-<div class="talk"><h3>We Paid For That</h3><p>Our tax dollars built it, so why are we paying twice? Drug prices, stadiums, data centers and corporate deals, with the receipts, and what to ask the people who approved them.</p><p class="leave"><b>Best for:</b> Colleges, civic and labor groups, conferences.</p></div>
-<div class="talk"><h3>A Case Study: Nolan Xavier Wells</h3><p>How a death investigation works, step by step, and where it can break down. Built from public records. Questions, not accusations.</p><p class="leave"><b>Best for:</b> Law and criminal justice classes, HBCUs, community forums.</p></div>
-</div>
-<p class="muted rev" style="margin-top:22px;font-size:14px">For HBCUs, high schools, middle schools, churches, veteran groups and community organizations. Interactive, and adaptable for teens or adults. <a href="speaking.html">Full details and the speaker sheet</a>.</p>
-</div></section>
-
-<section class="light two-sec"><div class="wrap two">
-<div class="rev"><div class="eyebrow">Follow the Money LIB · Liberia</div>
-<h2 style="margin:10px 0 18px">Transparency creates accountability. In Liberia too.</h2>
-<p class="lede muted">A platform Lawrence launched to educate Liberians about the ongoing mismanagement of their public funds, and to teach them how to hold their government accountable.</p>
-<div class="cta" style="margin-top:30px"><a class="btn ghost" href="follow-the-money.html">About Follow the Money LIB</a></div></div>
-<div class="photo rev"><img src="img/about-teaching-liberia.jpg" alt="Lawrence teaching a digital skills session in Monrovia" loading="lazy"></div>
-</div></section>
-
-<section class="dark" id="events"><div class="wrap two">
-<div class="photo rev"><img src="img/events-panel.jpg" alt="Lawrence speaking on a panel" style="object-position:50% 30%" loading="lazy"></div>
-<div class="rev"><div class="eyebrow">Events &amp; entertainment</div>
-<h2 style="margin:10px 0 18px">The host who runs the room</h2>
-<p class="muted">Across the DMV, Lawrence hosts festivals, conferences, panels and community events. He also performs with DMV City Slickerz.</p>
-<ul class="list"><li>Festivals, conferences, school events</li><li>Panels and moderated conversations</li><li>DMV City Slickerz, available to perform</li></ul>
-<div class="cta" style="margin-top:30px"><a class="btn red" href="events.html">Hosting packages</a></div></div>
-</div></section>
-
-{JOIN}
-
-<section class="light contact" id="contact"><div class="wrap">
-<div class="rev"><div class="eyebrow">Book Lawrence</div><h2 style="margin:10px 0 18px">Bring this to your room</h2>
-<p class="muted">Schools, colleges, churches, veteran groups, community organizations. Or email directly:</p>
-<p style="font-family:var(--mono);font-size:15px;margin-top:10px"><b><a href="mailto:hello@lawrencetotimeh.com" style="text-decoration:none">hello@lawrencetotimeh.com</a></b></p>
-<p class="muted" style="font-size:13px;margin-top:30px">Everything here is free. If the work has been useful to you or your community, you can <a href="contact.html#support">back it directly</a>.</p></div>
-<form class="form rev" id="bookForm">
-<div class="pair"><div><label for="name">Name</label><input id="name" required></div><div><label for="org">Organization</label><input id="org"></div></div>
-<div class="pair"><div><label for="email">Email</label><input id="email" type="email" required></div><div><label for="etype">Event type</label><select id="etype"><option>Talk or workshop</option><option>Classroom series</option><option>Event hosting</option><option>Panel</option><option>Press</option><option>Something else</option></select></div></div>
-<div class="pair"><div><label for="date">Date</label><input id="date"></div><div><label for="size">Audience size</label><input id="size"></div></div>
-<div><label for="message">Message</label><textarea id="message" required></textarea></div>
-<div><button class="btn red" type="submit">Send</button></div>
+<section class="lt contact" id="request"><div class="wrap">
+<div><div class="eyebrow">Request a date</div><h2 style="margin-top:10px">Tell me about your room</h2>
+<p class="muted" style="margin-top:16px">Your organization, the date, the audience and what you want them to leave with. I reply within two business days.</p>
+<p class="muted" style="margin-top:16px">Prefer email? <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p class="muted" style="margin-top:16px"><b>Press?</b> Bios, photos and quick facts are in the <a href="/press.html">press kit</a>.</p></div>
+<form class="form panel" id="bookForm" novalidate>
+<div class="pair"><div><label for="name">Name</label><input id="name" autocomplete="name" required></div><div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div></div>
+<div class="pair"><div><label for="org">Organization</label><input id="org" autocomplete="organization"></div><div><label for="etype">What do you need?</label><select id="etype"><option>Talk or workshop</option><option>Classroom series</option><option>Event hosting</option><option>Wedding hosting</option><option>Panel</option><option>Press or interview</option><option>Something else</option></select></div></div>
+<div class="pair"><div><label for="date">Date (or "flexible")</label><input id="date"></div><div><label for="size">Audience size</label><input id="size" inputmode="numeric"></div></div>
+<div><label for="message">Anything else?</label><textarea id="message"></textarea></div>
+<input type="checkbox" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div><button class="btn red" type="submit" id="bookSend">Send request</button></div>
+<p class="done" id="bookDone" hidden role="status"></p>
 </form>
+</div></section>
+<script>
+(function(){{
+var f=document.getElementById('bookForm');if(!f)return;
+document.querySelectorAll('.tabs a').forEach(function(a){{a.addEventListener('click',function(){{document.querySelectorAll('.tabs a').forEach(function(x){{x.classList.toggle('on',x===a)}})}})}});
+function v(id){{var el=document.getElementById(id);return el?el.value.trim():''}}
+f.addEventListener('submit',function(e){{e.preventDefault();
+var nm=document.getElementById('name'),em=document.getElementById('email');
+if(!v('name')){{nm.focus();return}} if(!em.value||!em.checkValidity()){{em.focus();return}}
+var AK=window.AK||{{}},to=AK.email||'{EMAIL}',btn=document.getElementById('bookSend'),done=document.getElementById('bookDone');
+var subject='Booking: '+v('etype')+' — '+v('name')+(v('org')?' ('+v('org')+')':'');
+var body='Name: '+v('name')+'\\nEmail: '+v('email')+'\\nOrganization: '+v('org')+'\\nNeed: '+v('etype')+'\\nDate: '+v('date')+'\\nAudience size: '+v('size')+'\\n\\n'+v('message');
+function ok(){{done.hidden=false;done.innerHTML='<b>Got it. Thank you!</b> I\\'ll reply to '+v('email')+' within two business days.';btn.disabled=true;btn.textContent='Sent';if(window.goatcounter&&goatcounter.count)goatcounter.count({{path:'booking-sent',title:'Booking sent',event:true}})}}
+function mail(){{location.href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);done.hidden=false;done.innerHTML='Your email app should open with everything filled in. Press <b>Send</b> there to finish. Nothing opened? Email '+to+'.'}}
+if(!AK.web3forms){{mail();return}}
+btn.disabled=true;btn.textContent='Sending...';
+fetch('https://api.web3forms.com/submit',{{method:'POST',headers:{{'Content-Type':'application/json',Accept:'application/json'}},body:JSON.stringify({{access_key:AK.web3forms,subject:subject,from_name:'Agent Kodak website',replyto:v('email'),email:v('email'),botcheck:f.querySelector('.hp').checked,message:body}})}})
+.then(function(r){{return r.json()}}).then(function(j){{if(j.success)ok();else throw 0}})
+.catch(function(){{btn.disabled=false;btn.textContent='Send request';mail()}});
+}});
+}})();
+</script>
+''' + FOOT
+
+# ---------------- SUPPORT ----------------
+support = head("Support the work · Agent Kodak", "Every lesson and tool from Agent Kodak is free. If the work helped you or your community, you can back it directly.", "support.html") + nav("support") + f'''
+<section class="dark pagehero"><div class="wrap">
+<div class="eyebrow">Support the work</div>
+<h1>Keep the lessons free</h1>
+<p class="lede">The tools, the Classroom, the lessons and the templates are free, with no paywall and no email gate. If the work has been useful to you or your community, you can back it directly.</p>
+<div class="cta"><a class="btn red" data-ak-pay="cashapp" href="https://cash.app/$AgentKodak" target="_blank" rel="noopener" data-goal="pay-cashapp">Cash App &middot; $AgentKodak</a><a class="btn ghost" data-ak-pay="paypal" href="#" target="_blank" rel="noopener" data-goal="pay-paypal">PayPal</a></div>
+</div></section>
+<section class="light"><div class="wrap two" style="align-items:start">
+<div><div class="eyebrow">On a computer?</div><h2 style="margin-top:10px">Scan with your phone</h2>
+<div class="qr"><div><a href="https://cash.app/$AgentKodak" target="_blank" rel="noopener"><img src="/img/qr-cashapp.png" alt="Cash App QR code for $AgentKodak"></a><span>Cash App</span></div></div></div>
+<div><div class="eyebrow">Other ways to help</div><h2 style="margin-top:10px">Money isn't the only way</h2>
+<ul class="list"><li>Share a tool with someone who needs it today</li><li><a href="/book/">Book a talk</a> for your school, church or organization</li><li>Like, comment and repost the lessons. It helps them reach more people</li><li>Sign up below to get each new lesson by email</li></ul></div>
 </div></section>
 ''' + FOOT
 
-# ---------------- SPEAKING ----------------
-speaking = head("Speaking & Workshops · Lawrence Totimeh Jr.", "Civic education for schools, colleges, churches, veterans and community groups. Four interactive talks on power, accountability and getting answers in writing.", "speaking.html") + nav("speaking") + f'''
-<section class="dark pagehero"><div class="wrap">
-<div class="eyebrow">Speaking &amp; workshops</div>
-<h1>Civic education for the rooms that need it</h1>
-<p class="lede">Schools, colleges, churches, veterans and community groups. Lawrence is a combat veteran, program coordinator and civic educator. He teaches how power works, how to get answers in writing, and how to hold the people we elect accountable. He is an educator, not an attorney.</p>
-<div class="cta" style="margin-top:30px"><a class="btn red" href="contact.html">Book Lawrence</a><a class="btn ghost" href="speaker-sheet.pdf">Speaker sheet (PDF)</a></div>
-</div></section>
+def redirect_js(rules, default, canon):
+    """Redirect page that can pick a target by #hash. rules: {hash: url}"""
+    js = "var m={" + ",".join(f'"{k}":"{v}"' for k, v in rules.items()) + "};" + f'location.replace(m[location.hash]||"{default}")'
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={default}"><link rel="canonical" href="{SITE}/{canon}"><script>{js}</script></head><body><p>Moved. <a href="{default}">Continue</a></p></body></html>'
 
-<section class="light lt"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Four talks</div><h2 style="margin-top:8px">Interactive, and built for people who were never taught civics</h2></div></div>
-<div class="talks rev">
-<div class="talk"><h3>Democracy Is a Project, and You Are the Manager</h3><p>The accountability cycle in plain language. Know your public servants, write down what they promised, check in, and decide whether they keep the job. Audiences leave with every official saved in their phone.</p><p class="leave"><b>Best for:</b> High schools, colleges, churches, community groups.</p></div>
-<div class="talk"><h3>Documentation Beats Conversation</h3><p>How to get answers in writing: public records requests, written complaints and letters to officials. Real examples of agencies answering paper when they ignored phone calls.</p><p class="leave"><b>Best for:</b> Community organizations, advocacy groups, students.</p></div>
-<div class="talk"><h3>We Paid For That</h3><p>Our tax dollars built it, so why are we paying twice? Drug prices, stadiums, data centers and corporate deals, with the receipts, and what to ask the people who approved them.</p><p class="leave"><b>Best for:</b> Colleges, civic and labor groups, conferences.</p></div>
-<div class="talk"><h3>A Case Study: Nolan Xavier Wells</h3><p>How a death investigation works, step by step, and where it can break down. Built from public records. Questions, not accusations.</p><p class="leave"><b>Best for:</b> Law and criminal justice classes, HBCUs, community forums.</p></div>
-</div>
-<p class="muted rev" style="margin-top:22px;font-size:15px">All talks: interactive, built for people who were never taught civics, and adaptable for teens or adults.</p>
-</div></section>
-
-<section class="dark"><div class="wrap">
-<div class="cards3 rev">
-<div class="pkg"><div class="eyebrow">Audiences</div><h3 style="margin:10px 0 12px">Who this is for</h3><ul class="list" style="margin-top:0"><li>HBCUs and colleges</li><li>High schools</li><li>Middle schools</li><li>Churches</li><li>Veteran groups</li><li>Community organizations</li></ul></div>
-<div class="pkg"><div class="eyebrow">Formats</div><h3 style="margin:10px 0 12px">How it runs</h3><ul class="list" style="margin-top:0"><li>Keynote, 45 to 60 minutes</li><li>Workshop, 90 minutes to half a day</li><li>Classroom series, multiple sessions</li><li>Virtual or in person</li></ul></div>
-<div class="pkg"><div class="eyebrow">Past stages</div><h3 style="margin:10px 0 12px">Where he's spoken</h3><ul class="list" style="margin-top:0"><li>TEDxSinkor, Monrovia</li><li>Smithsonian NMAAHC</li><li>Virginia State University</li><li>Marymount University, Northern Virginia</li><li>Graduation speaker, Alain LeRoy Locke High School, 2020</li></ul></div>
-</div>
-<div class="cta rev" style="margin-top:40px"><a class="btn red" href="contact.html">Book Lawrence</a></div>
-</div></section>
-
-<section class="light"><div class="wrap two">
-<div class="rev" style="max-width:440px;width:100%;justify-self:center"><div class="photo" style="height:auto;aspect-ratio:2/3"><img src="img/march/nolan-dc-2026-claire-portrait.jpg" alt="Lawrence Totimeh Jr. holding a megaphone at the Justice for Nolan Wells march in Washington, D.C." width="900" height="1353" loading="lazy" style="object-position:50% 0"></div><p class="muted" style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px">Photo: Claire Savary · @c.l.a.i.r.e.s.a.v.a.r.y</p></div>
-<div class="rev"><div class="eyebrow">Why him</div><h2 style="margin:10px 0 18px">He's been on the front line</h2>
-<p class="muted">Combat veteran. More than ten years in classrooms from DC to Los Angeles. A decade of civil and human rights work, from Trayvon Martin to today. His 2020 photo led the Los Angeles Times investigation into police tactics at the George Floyd protests. He teaches what he has lived, and he teaches it from the record.</p>
-<div class="cta" style="margin-top:30px"><a class="btn ghost" href="about.html">About Lawrence</a></div></div>
-</div></section>
-''' + JOIN + FOOT
-
-# ---------------- EVENTS ----------------
-events = head("Events & Hosting · Agent Kodak", "Agent Kodak hosts festivals, conferences, panels, weddings and community events across the DMV, and performs with DMV City Slickerz.", "events.html", "img/events-panel.jpg") + nav("events") + f'''
-<section class="dark pagehero"><div class="wrap two">
-<div><div class="eyebrow">Events &amp; entertainment · Agent Kodak</div>
-<h1>The host who runs the room</h1>
-<p class="lede">The DJ runs the music. He runs the room. Grand entrances, toasts, transitions, timelines, and the energy in between. Festivals, conferences, panels, weddings, banquets and community events across the DMV and beyond.</p>
-<div class="cta" style="margin-top:30px"><a class="btn red" href="contact.html">Book for an event</a></div></div>
-<div class="photo"><img src="img/events-panel.jpg" alt="Lawrence speaking on a panel" style="object-position:50% 30%"></div>
-</div></section>
-
-<section class="dark panelbg" style="border-top:1px solid var(--line)"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Hosting options</div><h2 style="margin-top:8px">Pick the room</h2></div></div>
-<div class="cards3 rev">
-<div class="pkg"><div class="eyebrow">The Host</div><ul class="list" style="margin-top:0"><li>Private parties, banquets and community events</li><li>One prep call before the event</li><li>Up to 3 hours of coverage</li><li>He runs the mic, the timeline, and the energy</li></ul></div>
-<div class="pkg hot"><div class="tagline">Most booked</div><div class="eyebrow" style="margin-top:6px">The Wedding Host</div><ul class="list" style="margin-top:0"><li>Planning call with the couple</li><li>Full run of show and timeline</li><li>Name pronunciations, grand entrance, toasts and transitions</li><li>Hand-in-hand coordination with your DJ</li><li>Up to 5 hours of reception coverage</li></ul></div>
-<div class="pkg"><div class="eyebrow">The Full Day</div><ul class="list" style="margin-top:0"><li>Everything in The Wedding Host</li><li>Rehearsal attendance and ceremony support</li><li>Extended coverage into the after-party</li><li>Your day, carried start to finish</li></ul></div>
-</div>
-<p class="muted rev" style="font-size:13px;margin-top:22px">Every event is different, so reach out with your date, venue and what you need and Lawrence will get back to you. Travel across the DMV and beyond.</p>
-</div></section>
-
-<section class="light"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Stages he's rocked</div><h2 style="margin-top:8px">As host and performer, solo and with DMV City Slickerz</h2></div></div>
-<div class="stages rev"><span>Smithsonian NMAAHC</span><span>George Mason University</span><span>Woolly Mammoth Theatre Co.</span><span>National Harbor</span><span>H Street Festival</span><span>DC Dept. of Human Services</span><span>Chocolate City Lit Fest</span><span>Virginia State University · PG Alumni</span><span>Edith P. Wright Breast Cancer Foundation</span><span>Ivy Vine Charities</span><span>WO-BE-CO</span><span>Boots in the Building</span><span>SAILS</span><span>EPW Golf Classic</span><span>BARD DC</span><span>Love On The Lot</span><span>NE Summer Nights · Langdon Park</span><span>Art All Night</span></div>
-<div class="cta rev" style="margin-top:40px"><a class="btn red" href="contact.html">Book for an event</a><a class="btn ghost" href="https://www.instagram.com/AgentKodak" target="_blank" rel="noopener">See him on Instagram</a></div>
-</div></section>
-''' + JOIN + FOOT
-
-# ---------------- FOLLOW THE MONEY ----------------
-ftm = head("Follow the Money LIB · Lawrence Totimeh Jr.", "A platform that educates Liberians about the mismanagement of their public funds and teaches them how to hold their government accountable.", "follow-the-money.html", "img/about-teaching-liberia.jpg") + nav("ftm") + f'''
-<section class="dark pagehero"><div class="wrap">
-<div class="eyebrow">Follow the Money LIB · Liberia</div>
-<h1>Transparency creates accountability. In Liberia too.</h1>
-<p class="lede">In his parents' homeland, the same lesson applies. Follow the Money LIB is a platform Lawrence launched to educate Liberians about the ongoing mismanagement of their public funds, and to teach them how to hold their government accountable.</p>
-<div class="cta" style="margin-top:30px"><a class="btn red" href="https://followthemoneylib.com" target="_blank" rel="noopener">followthemoneylib.com</a></div>
-</div></section>
-
-<section class="light"><div class="wrap">
-<div class="steps rev">
-<div class="step"><div class="n">01</div><h3>Track</h3><p class="muted">How public officials spend public money, from the budget to the receipt.</p></div>
-<div class="step"><div class="n">02</div><h3>Explain</h3><p class="muted">In plain language, so a citizen without a law degree can follow it.</p></div>
-<div class="step"><div class="n">03</div><h3>Act</h3><p class="muted">The steps to demand answers. Learn the rules. Then change them.</p></div>
-</div></div></section>
-
-<section class="dark"><div class="wrap two">
-<div class="photo rev"><img src="img/about-teaching-liberia.jpg" alt="Lawrence teaching a digital skills session to young people in Monrovia" loading="lazy"></div>
-<div class="rev"><div class="eyebrow">On the ground</div><h2 style="margin:10px 0 18px">Teaching in Monrovia</h2>
-<p class="muted">Lawrence has worked in Liberia since 2020: digital skills sessions, agriculture, infrastructure, and civic education. In December 2021 the City Government of Monrovia recognized that work with a Certificate of Recognition for services to the Liberian society.</p>
-<div class="cta" style="margin-top:30px"><a class="btn ghost" href="about.html">The full story</a></div></div>
-</div></section>
-''' + JOIN + FOOT
-
-# ---------------- CONTACT ----------------
-contact = head("Book Lawrence · Contact", "Book Lawrence Totimeh Jr. for a talk, workshop, classroom series, panel or event. hello@lawrencetotimeh.com", "contact.html") + nav("contact") + f'''
-<section class="dark pagehero"><div class="wrap">
-<div class="eyebrow">Contact · Book</div>
-<h1>Bring this to your room</h1>
-<p class="lede">Talks, workshops, classroom series, panels, hosting. Fill in the form or email directly: <a href="mailto:hello@lawrencetotimeh.com" style="color:var(--paper)">hello@lawrencetotimeh.com</a></p>
-</div></section>
-
-<section class="light contact"><div class="wrap">
-<div class="rev"><div class="eyebrow">What to include</div><h2 style="margin:10px 0 18px">The basics</h2>
-<p class="muted">Your organization, the date, the audience and what you want them to leave with. Lawrence replies from hello@lawrencetotimeh.com. Press and media requests use the same form.</p>
-<p class="muted" style="margin-top:14px"><b>Press?</b> Bios, a photo and quick facts are on the <a href="press.html">press page</a>.</p>
-<div class="cta" style="margin-top:16px"><a class="btn ghost" href="press.html" style="color:var(--ink);border-color:var(--ink)">Press kit</a></div>
-<p class="muted" style="margin-top:20px;font-size:14px">I'm an educator, not an attorney. Nothing here is legal advice.</p></div>
-<form class="form rev" id="bookForm">
-<div class="pair"><div><label for="name">Name</label><input id="name" required></div><div><label for="org">Organization</label><input id="org"></div></div>
-<div class="pair"><div><label for="email">Email</label><input id="email" type="email" required></div><div><label for="etype">Event type</label><select id="etype"><option>Talk or workshop</option><option>Classroom series</option><option>Event hosting</option><option>Panel</option><option>Press</option><option>Something else</option></select></div></div>
-<div class="pair"><div><label for="date">Date</label><input id="date"></div><div><label for="size">Audience size</label><input id="size"></div></div>
-<div><label for="message">Message</label><textarea id="message" required></textarea></div>
-<div><button class="btn red" type="submit">Send</button></div>
-</form>
-</div></section>
-
-<section class="light lt" id="support"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Support the work</div><h2 style="margin-top:8px">Everything here is free. This is how it stays that way.</h2></div></div>
-<p class="muted rev" style="max-width:60ch">The lessons, the Classroom, the templates. None of it is behind a paywall and none of it will be. If the work has been useful to you or your community, you can back it directly. Other ways to help: book a talk, or share a lesson with someone who needs it.</p>
-<div class="cta rev" style="margin-top:22px"><a class="btn red" href="https://cash.app/$AgentKodak" target="_blank" rel="noopener">Cash App · $AgentKodak</a><a class="btn ghost" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=ikonicshots@gmail.com" target="_blank" rel="noopener">PayPal</a><button class="btn ghost zelle" type="button" data-email="Lawrence.Totimeh@gmail.com">Zelle · copy email</button></div>
-<p class="muted rev" style="font-size:13px;margin-top:18px">On a computer? Scan with your phone.</p>
-<div class="qr rev"><div><a href="https://cash.app/$AgentKodak" target="_blank" rel="noopener"><img src="img/qr-cashapp.png" alt="Cash App QR code"></a><span>Cash App</span></div><div><a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=ikonicshots@gmail.com" target="_blank" rel="noopener"><img src="img/qr-paypal.png" alt="PayPal QR code"></a><span>PayPal</span></div><div><img src="img/qr-zelle.png" alt="Zelle QR code"><span>Zelle</span></div></div>
-<p class="muted rev" style="font-size:13px;margin-top:14px;font-family:var(--mono)">Zelle: Lawrence.Totimeh@gmail.com</p>
-</div></section>
-''' + JOIN + FOOT
 
 # ---------------- ACT ----------------
 STATES = [("AL","Alabama"),("AK","Alaska"),("AZ","Arizona"),("AR","Arkansas"),("CA","California"),("CO","Colorado"),("CT","Connecticut"),("DE","Delaware"),("FL","Florida"),("GA","Georgia"),("HI","Hawaii"),("ID","Idaho"),("IL","Illinois"),("IN","Indiana"),("IA","Iowa"),("KS","Kansas"),("KY","Kentucky"),("LA","Louisiana"),("ME","Maine"),("MD","Maryland"),("MA","Massachusetts"),("MI","Michigan"),("MN","Minnesota"),("MS","Mississippi"),("MO","Missouri"),("MT","Montana"),("NE","Nebraska"),("NV","Nevada"),("NH","New Hampshire"),("NJ","New Jersey"),("NM","New Mexico"),("NY","New York"),("NC","North Carolina"),("ND","North Dakota"),("OH","Ohio"),("OK","Oklahoma"),("OR","Oregon"),("PA","Pennsylvania"),("RI","Rhode Island"),("SC","South Carolina"),("SD","South Dakota"),("TN","Tennessee"),("TX","Texas"),("UT","Utah"),("VT","Vermont"),("VA","Virginia"),("WA","Washington"),("WV","West Virginia"),("WI","Wisconsin"),("WY","Wyoming"),("DC","Washington, DC")]
@@ -372,26 +316,41 @@ Date: [DATE]"""
 def esc(s):
     return s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
 
-act = head("Act · Contact your representatives · Lawrence Totimeh Jr.", "Find your House member and senators, send the three questions about the federal review of Nolan Xavier Wells' death, and file a records request. By law, on the record.", "act.html") + nav("act") + f'''
-<section class="dark pagehero"><div class="wrap">
-<div class="eyebrow">Act · Lesson 6 · The federal path</div>
-<h1>Ask the questions. On the record.</h1>
-<p class="lede">What the law says. What they did. What's missing. What you do now. This page is the last beat. Four steps, about ten minutes. Everything here goes to the offices that owe the public an answer. Nothing here targets a person.</p>
-<div class="chips"><span class="chip">1 · Find your reps</span><span class="chip">2 · Send the letter</span><span class="chip">3 · Request the record</span><span class="chip">4 · Vote</span></div>
+nolan = head("Justice for Nolan · The case hub · Agent Kodak", "Everything on the death of Nolan Xavier Wells in one place: the School of Law lessons in order, the map of who holds the levers, the letter to Congress, and records requests. On the record.", "nolan/", "img/march/nolan-dc-2026.jpg", ogtitle="Justice for Nolan: the case hub") + nav("nolan") + f'''
+<section class="dark pagehero two-col"><div class="wrap">
+<div><div class="eyebrow red">Justice for Nolan &middot; Nolan Xavier Wells School of Law</div>
+<h1>One case. Every tool. On the record.</h1>
+<p class="lede">Nolan Xavier Wells, 18, was found in the water off Horn Island, Mississippi, on July 6, 2026. Both autopsies list the cause and manner of death as undetermined. Here is everything we've built to understand the case and to ask for answers in writing.</p>
+<nav class="toc" aria-label="On this page"><a href="#lessons">The lessons</a><a href="#map">The map</a><a href="#act">Take action</a><a href="#letter">The letter</a><a href="#records">Records</a><a href="#doors">Every lawful door</a></nav></div>
+<div class="photo" style="height:auto;aspect-ratio:4/3"><img src="/img/march/nolan-dc-2026.jpg" alt="Marchers at Freedom Plaza in Washington, D.C. carrying Justice for Nolan Wells signs" width="1078" height="802" style="object-position:50% 45%"><span class="tag">March for Nolan &middot; D.C. &middot; Nov. 1, 2026 &middot; Photo: @therealchancemeeting</span></div>
 </div></section>
 
-<section class="light" id="find"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Step 1</div><h2 style="margin-top:8px">Find your three</h2></div></div>
-<p class="muted rev" style="max-width:62ch">One House member and two senators work for you. Both lookups open the official House and Senate directories, which have each office's contact form and phone number.</p>
-<div class="act-grid rev">
-<form class="form" id="houseForm"><div><label for="zip">Your ZIP code</label><input id="zip" inputmode="numeric" pattern="[0-9]{{5}}" maxlength="5" placeholder="20001" required></div><div><button class="btn red" type="submit">Find my House member</button></div></form>
-<form class="form" id="senForm"><div><label for="state">Your state</label><select id="state" required>{STATE_OPTS}</select></div><div><button class="btn red" type="submit">Find my senators</button></div></form>
+<section class="light" id="lessons"><div class="wrap">
+<div class="sec-head rev"><div><div class="eyebrow">The School of Law</div><h2 style="margin-top:10px">Watch the lessons in order</h2><p class="muted" style="max-width:60ch">How a death investigation works, where it breaks down, and how to ask for answers in writing. Start with Lesson 1.</p></div><a class="btn ghost" href="{PLAYLIST}" target="_blank" rel="noopener">Full playlist on YouTube</a></div>
+<div class="lessons rev">{"".join(lesson_card(*l) for l in LESSONS)}</div>
+<p class="note rev" style="margin-top:24px">Lawrence is an educator, not an attorney. These lessons are not legal advice.</p>
+</div></section>
+
+<section class="dark panelbg" id="map"><div class="wrap split">
+<a class="media r169 rev" href="/class/"><img src="/img/classroom.jpg" alt="Interactive map: who holds the levers in Jackson County, Mississippi" loading="lazy" style="object-position:0 0"></a>
+<div class="rev"><div class="eyebrow">The map</div><h2 style="margin-top:10px">Who holds the levers in Jackson County</h2>
+<p class="muted" style="margin-top:16px">Every office that touches a death investigation, from the island to the Governor, how each one connects back to you, and the timeline with its gaps marked.</p>
+<div class="cta" style="margin-top:26px"><a class="btn red" href="/class/">Open the map</a><a class="btn ghost" href="/class/#timeline">Timeline + gaps</a></div></div>
+</div></section>
+
+<section class="lt" id="act"><div class="wrap">
+<div class="sec-head rev"><div><div class="eyebrow">Take action &middot; about ten minutes</div><h2 style="margin-top:10px">Ask the questions. On the record.</h2>
+<p class="muted" style="max-width:62ch">Everything here goes to the offices that owe the public an answer. Nothing here targets a person.</p></div></div>
+<div class="toolgrid rev">
+<a class="toolcard feature" href="/class/ontherecord/" data-goal="nolan-ontherecord"><span class="ic">{icon("mail", 24)}</span><h3>Fastest: On the Record for Nolan</h3><p>Type your address once. We find your House member and both senators and fill in the letter for you. See who has answered on the public board.</p><span class="go">Send my letter {icon("arrow", 18)}</span></a>
+<a class="toolcard" href="/publicservants/"><span class="ic">{icon("people", 24)}</span><h3>Find all your officials</h3><p>Federal, state and local. Save them to your phone so you can call and write any time.</p><span class="go">Find yours {icon("arrow", 18)}</span></a>
+<a class="toolcard" href="/class/records/"><span class="ic">{icon("file", 24)}</span><h3>Records Mission</h3><p>Ready-to-send public records requests about the case, in your own words, from your own email.</p><span class="go">Start a request {icon("arrow", 18)}</span></a>
 </div>
-<p class="muted rev" style="font-size:14px;margin-top:22px">Prefer to call? The Capitol switchboard connects you to any office: <b>202-224-3121</b>. Say your name, your city, and that you are calling about the federal review of Nolan Xavier Wells' death. Then read the three questions below.</p>
+<p class="note rev" style="margin-top:22px">Prefer to call? The Capitol switchboard connects you to any office: <b>202-224-3121</b>. Say your name, your city, and that you are calling about the federal review of Nolan Xavier Wells' death. Then read the three questions below.</p>
 </div></section>
 
 <section class="dark" id="letter"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Step 2</div><h2 style="margin-top:8px">Send the three questions</h2></div></div>
+<div class="sec-head rev"><div><div class="eyebrow">Or write it yourself</div><h2 style="margin-top:8px">Send the three questions</h2></div></div>
 <p class="muted rev" style="max-width:62ch">Fill in your name and city, copy the letter, and paste it into each office's contact form. Three offices, same letter. Offices count letters. They answer the ones that ask specific questions.</p>
 <form class="form rev act-form" onsubmit="return false">
 <div class="pair"><div><label for="yname">Your name</label><input id="yname" placeholder="First Last"></div><div><label for="ycity">City, State</label><input id="ycity" placeholder="Pascagoula, MS"></div></div>
@@ -402,7 +361,7 @@ act = head("Act · Contact your representatives · Lawrence Totimeh Jr.", "Find 
 </div></section>
 
 <section class="light" id="records"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Step 3</div><h2 style="margin-top:8px">Request the record</h2></div></div>
+<div class="sec-head rev"><div><div class="eyebrow">Request the record</div><h2 style="margin-top:8px">Ask the Park Service in writing</h2></div></div>
 <p class="muted rev" style="max-width:62ch">Door one in Lesson 6 depends on one fact nobody has published: what kind of federal land Horn Island is. A records request to the National Park Service is how a citizen gets that answer. Any person can file one. It's free for most requests.</p>
 <form class="form rev act-form" onsubmit="return false">
 <div><label for="foia">The request</label><textarea id="foia" class="tall">{esc(FOIA)}</textarea></div>
@@ -412,7 +371,7 @@ act = head("Act · Contact your representatives · Lawrence Totimeh Jr.", "Find 
 </div></section>
 
 <section class="dark panelbg" id="doors" style="border-top:1px solid var(--line)"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Step 4</div><h2 style="margin-top:8px">Every lawful door</h2></div></div>
+<div class="sec-head rev"><div><div class="eyebrow">Every lawful door</div><h2 style="margin-top:8px">Where else to take it</h2></div></div>
 <div class="cards3 rev">
 <div class="pkg"><div class="eyebrow">Oversight</div><h3 style="margin:10px 0 12px">Committees hold hearings</h3><p class="muted">The House and Senate Judiciary Committees oversee the Justice Department. The Natural Resources (House) and Energy and Natural Resources (Senate) Committees oversee the Park Service. Ask your member to request a hearing.</p><ul class="list" style="margin-top:14px"><li><a href="https://judiciary.house.gov/" target="_blank" rel="noopener">House Judiciary</a></li><li><a href="https://www.judiciary.senate.gov/" target="_blank" rel="noopener">Senate Judiciary</a></li></ul></div>
 <div class="pkg"><div class="eyebrow">Civil rights</div><h3 style="margin:10px 0 12px">Report to the Civil Rights Division</h3><p class="muted">The Justice Department's Civil Rights Division takes reports from the public. A report is not a charge. It is a record that you asked, with a date on it.</p><ul class="list" style="margin-top:14px"><li><a href="https://civilrights.justice.gov/" target="_blank" rel="noopener">civilrights.justice.gov</a></li><li><a href="https://oig.justice.gov/hotline" target="_blank" rel="noopener">DOJ Inspector General hotline</a></li></ul></div>
@@ -424,12 +383,10 @@ act = head("Act · Contact your representatives · Lawrence Totimeh Jr.", "Find 
 <section class="light"><div class="wrap">
 <div class="sec-head rev"><div><div class="eyebrow">Then</div><h2 style="margin-top:8px">Name your gap</h2></div></div>
 <p class="muted rev" style="max-width:62ch">When you get an answer, or no answer by the deadline, that's documentation. Keep it. Name the gap you found in the comments on the Lesson 6 video so other agents can see it. That's how the record gets built: one letter at a time.</p>
-<div class="cta rev" style="margin-top:26px"><a class="btn red" href="class/records/">Records Mission: send a request in 3 minutes</a><a class="btn ghost" href="class/#lesson6">Back to Lesson 6</a><a class="btn ghost" href="class/">The Classroom</a></div>
+<div class="cta rev" style="margin-top:26px"><a class="btn red" href="/class/records/">Records Mission: send a request in 3 minutes</a><a class="btn ghost" href="#lessons">Back to the lessons</a><a class="btn ghost" href="/class/">The Classroom</a></div>
 </div></section>
 <script>
 (function(){{
-var hf=document.getElementById('houseForm');hf.addEventListener('submit',function(e){{e.preventDefault();var z=document.getElementById('zip').value.replace(/\\D/g,'');if(z.length!==5)return;window.open('https://ziplook.house.gov/htbin/findrep_house?ZIP='+z,'_blank','noopener')}});
-var sf=document.getElementById('senForm');sf.addEventListener('submit',function(e){{e.preventDefault();var s=document.getElementById('state').value;if(!s)return;window.open('https://www.senate.gov/senators/index.htm?State='+s,'_blank','noopener')}});
 var base=document.getElementById('ltr').value;
 function fill(){{var n=document.getElementById('yname').value.trim(),c=document.getElementById('ycity').value.trim();var t=base;if(n)t=t.split('[YOUR NAME]').join(n);if(c)t=t.split('[CITY, STATE]').join(c);document.getElementById('ltr').value=t}}
 document.getElementById('yname').addEventListener('input',fill);document.getElementById('ycity').addEventListener('input',fill);
@@ -655,21 +612,37 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':
 ''' + JOIN + FOOT
 
 def redirect(to, canon=None):
-    canon = canon or to
-    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="https://lawrencetotimeh.com/{canon}"><script>location.replace("{to}")</script></head><body><p>Moved. <a href="{to}">Continue</a></p></body></html>'
+    canon = canon if canon is not None else to.lstrip("/")
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{SITE}/{canon}"><script>location.replace("{to}")</script></head><body><p>Moved. <a href="{to}">Continue</a></p></body></html>'
 
 # ---------------- 404 ----------------
-notfound = head("Page not found · Lawrence Totimeh Jr.", "That link didn't land. Try the Classroom, the Act page, or the homepage.", "404.html").replace('<link rel="canonical" href="https://lawrencetotimeh.com/404.html">\n', '<base href="https://lawrencetotimeh.com/"><meta name="robots" content="noindex">\n<script>(function(){var p=location.pathname,l=p.toLowerCase();if(p!==l){location.replace(l+location.search+location.hash)}})();</script>\n') + nav("") + """
+notfound = head("Page not found · Agent Kodak", "That link didn't land. Try the free tools, the Justice for Nolan hub, or the homepage.", "404.html").replace(f'<link rel="canonical" href="{SITE}/404.html">\n', f'<base href="{SITE}/"><meta name="robots" content="noindex">\n<script>(function(){{var p=location.pathname,l=p.toLowerCase();if(p!==l){{location.replace(l+location.search+location.hash)}}}})();</script>\n') + nav("") + f"""
 <section class="dark pagehero"><div class="wrap">
-<div class="eyebrow">404 · Page not found</div>
-<h1>That link<br>didn't land.</h1>
-<p class="lede">Short links that work: <span style="font-family:var(--mono)">agentkodak.com/class</span> and <span style="font-family:var(--mono)">agentkodak.com/act</span>. Check the spelling, or pick a door below.</p>
-<div class="cta" style="margin-top:34px"><a class="btn red" href="/class/">The Classroom</a><a class="btn ghost" href="/act">Act: contact your reps</a><a class="btn ghost" href="/">Home</a></div>
+<div class="eyebrow">404 &middot; Page not found</div>
+<h1>That link didn't land.</h1>
+<p class="lede">Check the spelling, or pick where you were headed.</p>
+<div class="cta"><a class="btn red" href="/tools/">Free tools</a><a class="btn ghost" href="/nolan/">Justice for Nolan</a><a class="btn ghost" href="/">Home</a></div>
 </div></section>
-""" + JOIN + FOOT
+<section class="lt"><div class="wrap"><div class="toolgrid">{toolcards(feature_first=False)}</div></div></section>
+""" + FOOT
 
-pages = {"404.html": notfound, "index.html": home, "press.html": press, "websites.html": websites, "speaking.html": speaking, "events.html": events, "follow-the-money.html": ftm, "contact.html": contact, "act.html": act, "act/index.html": redirect("../act.html","act.html"), "stop/index.html": redirect("/class/stop/","class/stop/"), "records/index.html": redirect("/class/records/","class/records/"),
-         "community.html": redirect("index.html"), "support.html": redirect("contact.html#support"), "systems.html": redirect("index.html"), "booking.html": redirect("events.html"), "PublicServants/index.html": redirect("/publicservants/","publicservants/"), "Publicservants/index.html": redirect("/publicservants/","publicservants/")}
+# NOTE: never write PublicServants/ or Publicservants/ from here. On a Mac those
+# are the same folder as publicservants/ and would overwrite the real tool.
+pages = {
+    "404.html": notfound, "index.html": home, "press.html": press, "websites.html": websites,
+    "tools/index.html": tools_hub, "book/index.html": book, "support.html": support, "nolan/index.html": nolan,
+    # old addresses keep working
+    "speaking.html": redirect("/book/#talks", "book/"),
+    "events.html": redirect("/book/#hosting", "book/"),
+    "booking.html": redirect("/book/", "book/"),
+    "contact.html": redirect_js({"#support": "/support.html", "#support-links": "/support.html"}, "/book/#request", "book/"),
+    "follow-the-money.html": redirect("/about.html#other-work", "about.html"),
+    "act.html": redirect("/nolan/#act", "nolan/"),
+    "act/index.html": redirect("/nolan/#act", "nolan/"),
+    "stop/index.html": redirect("/class/stop/", "class/stop/"),
+    "records/index.html": redirect("/class/records/", "class/records/"),
+    "community.html": redirect("/"), "systems.html": redirect("/"),
+}
 for name, html in pages.items():
     os.makedirs(os.path.dirname(os.path.join(ROOT, name)) or ROOT, exist_ok=True)
     with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
