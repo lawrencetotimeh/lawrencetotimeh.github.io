@@ -626,11 +626,63 @@ notfound = head("Page not found · Agent Kodak", "That link didn't land. Try the
 <section class="lt"><div class="wrap"><div class="toolgrid">{toolcards(feature_first=False)}</div></div></section>
 """ + FOOT
 
+# ---------------- PRIVACY + TERMS ----------------
+UPDATED = "December 1, 2026"
+MAIL = f'<a data-ak-email href="mailto:{EMAIL}">{EMAIL}</a>'
+
+def legal(file, title, desc, h1, lede, body):
+    return head(f"{title} · Agent Kodak", desc, file) + nav() + f'''
+<section class="dark pagehero"><div class="wrap">
+<div class="eyebrow">Last updated {UPDATED}</div>
+<h1>{h1}</h1>
+<p class="lede">{lede}</p>
+</div></section>
+<section class="light"><div class="wrap"><div class="legal">
+{body}
+</div></div></section>
+''' + FOOT
+
+privacy = legal("privacy.html", "Privacy", "What Agent Kodak's website collects, where it goes, and what stays in your own browser.",
+  "Privacy", "Short version: I don't sell your information, there are no ads, and this site uses no tracking cookies. Most tools run entirely in your browser.", f'''
+<h2>Visit counts</h2>
+<p>I use <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> to count visits. It uses no cookies, doesn't follow you to other sites, and doesn't store your IP address. It sees the page you visited, the site you came from, your browser type, screen size and country.</p>
+<h2>When you contact me</h2>
+<p>The booking form sends your name, email and message to my inbox through Web3Forms, or through your own email app. I use them only to reply to you.</p>
+<h2>Lesson emails</h2>
+<p>If you sign up, my email newsletter service keeps your address only to send you lessons. Every email has an unsubscribe link.</p>
+<h2>The free tools</h2>
+<ul class="list">
+<li><b>Know Your Public Servants:</b> your address goes to the U.S. Census Bureau's address lookup, and in some cities to the city's public map service, to find your districts. I never see it or store it. Your browser holds it until you close the tab, so On the Record can fill it in for you.</li>
+<li><b>Letters, records requests and the Stop Kit:</b> these are built in your browser. They're sent only when you press Send in your own email app or open an official form.</li>
+<li><b>Saved progress:</b> the Teen Playbook, Records Mission and your language choice are saved in your browser. Clearing your browser data erases them.</li>
+</ul>
+<h2>Outside services</h2>
+<p>Videos load from YouTube only when you press play. Fonts come from Google Fonts. Donations go through Cash App or PayPal, under their own privacy policies.</p>
+<h2>Questions or deletion requests</h2>
+<p>Email {MAIL}. See also the <a href="/terms.html">Terms</a>.</p>''')
+
+terms = legal("terms.html", "Terms", "The plain-language terms for using Agent Kodak's free lessons and civic tools.",
+  "Terms", "The lessons and tools here are free. These are the few ground rules that come with them.", f'''
+<h2>Education, not legal advice</h2>
+<p>I'm an educator, not an attorney. Laws vary by state and change over time. For your own situation, talk to a lawyer.</p>
+<h2>Officials' information</h2>
+<p>Names, districts and contact details come from public sources and can be out of date. If you spot an error, email {MAIL}.</p>
+<h2>Sharing</h2>
+<p>You're welcome to share and print the lessons for non-commercial education, with credit to Lawrence Totimeh Jr. (Agent Kodak). The site's code is under the <a href="https://github.com/lawrencetotimeh/lawrencetotimeh.github.io/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>. The writing, photos and videos remain &copy; Lawrence Totimeh Jr.</p>
+<h2>What you send is yours</h2>
+<p>You're responsible for the letters and requests you send using these tools.</p>
+<h2>No guarantees</h2>
+<p>Links to other sites are there for convenience. The site is provided as-is, without warranty of any kind.</p>
+<h2>Changes</h2>
+<p>These terms may change. The date at the top shows the latest version. See also the <a href="/privacy.html">Privacy</a> page.</p>''')
+
+
 # NOTE: never write PublicServants/ or Publicservants/ from here. On a Mac those
 # are the same folder as publicservants/ and would overwrite the real tool.
 pages = {
     "404.html": notfound, "index.html": home, "press.html": press, "websites.html": websites,
     "tools/index.html": tools_hub, "book/index.html": book, "support.html": support, "nolan/index.html": nolan,
+    "privacy.html": privacy, "terms.html": terms,
     # old addresses keep working
     "speaking.html": redirect("/book/#talks", "book/"),
     "events.html": redirect("/book/#hosting", "book/"),

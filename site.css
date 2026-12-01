@@ -40,7 +40,7 @@
 .ak-mobile .ak-tool{padding:10px 0}
 .ak-mobile>a:not(.ak-tool):not(.ak-cta){display:block;padding:14px 0;border-bottom:1px solid var(--ak-line);font-size:18px;font-weight:600}
 .ak-mobile .ak-cta{display:flex;justify-content:center;margin-top:20px;height:50px;font-size:16px}
-@media(max-width:900px){.ak-nav,.ak-bar>.ak-cta{display:none}.ak-menubtn{display:inline-flex;margin-left:auto}.ak-bar{padding:0 16px;height:62px}.ak-logo img{height:34px}}
+@media(max-width:900px){.ak-head nav.ak-nav,.ak-bar>.ak-cta{display:none}.ak-head .ak-menubtn{display:inline-flex;margin-left:auto}.ak-bar{padding:0 16px;height:62px}.ak-logo img{height:34px}}
 
 /* sticky phone action */
 .ak-sticky{display:none;text-decoration:none}
