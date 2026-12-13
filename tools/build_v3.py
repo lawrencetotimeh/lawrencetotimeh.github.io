@@ -50,36 +50,21 @@ def yt(id_, title):
             f'<span class="pb"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></button></div>')
 
 # ---------------- HOME ----------------
-LESSONS = [  # School of Law, in order (playlist PLS3fOn-lOHhs)
-    ("oriWYFQN414", "Lesson 1", "No charges. No answers. Where we are"),
-    ("DJh7g3wODFE", "Lesson 2", "No charges doesn't mean no court: the civil lawsuit"),
-    ("YhJ-_J3wDDs", "Lesson 3", "What if they got new phones? Discovery"),
-    ("DpazakdMzKM", "Lesson 4", "Why wasn't anybody charged? Probable cause"),
-    ("-7KP9LSxC3Q", "Lesson 5", "New evidence and a new grand jury"),
-    ("zKU3zLm7SJs", "Lesson 6 · Part 1", "The federal path: the three doors"),
-    ("KnF-P05Y96k", "Lesson 6 · Part 2", "Where the feds at? Who knocked"),
-    ("PRJ1wK_wpeA", "Lesson 6 · Part 3", "A “no” with no reason isn't allowed"),
-    ("r8bkd_yQsOQ", "Lesson 7 · Part 1", "Who's connected to who in Mississippi?"),
-]
-PLAYLIST = "https://www.youtube.com/playlist?list=PLS3fOn-lOHhs"
+PETITION = "https://c.org/rqKWjgqfcx"  # Change.org: Demand a Congressional Investigation into Nolan Wells' Death (his parents + Ben Crump Law)
 
 def toolcards(feature_first=True, long=False):
     out = []
     for n, (h, i, t, d, key) in enumerate(TOOLS):
         feat = " feature" if (feature_first and n == 0) else ""
-        go = {"ps": "Find yours", "stop": "Open the Stop Kit", "records": "Start a request", "playbook": "Pick your state"}[key]
+        go = {"ps": "Open Accountable", "stop": "Open the Stop Kit", "records": "Start a request", "playbook": "Pick your state"}[key]
         out.append(f'<a class="toolcard{feat}" href="{h}" data-goal="card-{key}"><span class="ic">{icon(i, 24)}</span><h3>{t}</h3><p>{TOOL_LONG[key] if long else d}</p><span class="go">{go} {icon("arrow", 18)}</span></a>')
     return "".join(out)
 
 TOOL_LONG = {
-    "ps": "Type your address once. See your U.S. representative, both senators, your governor and your state legislators, and in many places your mayor and local officials. Save them all to your phone in one tap. English and Spanish.",
+    "ps": "Accountable shows everyone who speaks for you, from your city council to Congress, and what they do: their committees, their votes and the bills they sponsor. Free on iPhone, Android and the web.",
     "stop": "Five rules for any police stop, what to say, and answers to the questions teens actually ask. Then write a Stop Report while it's fresh. Built for Mississippi, D.C., Maryland and Virginia.",
-    "records": "Type your info once and get public records requests in your own words, ready to send from your own email. Learn what happens next and how long they have to answer.",
     "playbook": "Step-by-step sheets for a driver's license, a first job, a state ID, taxes, a bank account and turning 18. Pick your state, download the PDF, and hand it to your parent.",
 }
-
-def lesson_card(vid, label, title):
-    return f'<div class="lesson">{yt(vid, label + ": " + title)}<div class="t"><small>{label}</small><b>{title}</b></div></div>'
 
 SEEN = '''<div class="seen" aria-label="As seen in"><div class="wrap"><div class="logos"><span class="eyebrow">As seen in</span><span class="serif">Los Angeles Times</span><span class="serif">The New York Times</span><span class="sans">ESPN</span><span class="sans">TED<span style="color:#FF4450">x</span> speaker</span></div>
 <div class="nums"><span><b>2.2M+</b>views</span><span><b>35K+</b>followers</span></div></div></div>'''
@@ -93,7 +78,7 @@ home = head("Agent Kodak · Free civic tools and lessons from Lawrence Totimeh J
 <div class="eyebrow">Agent Kodak &middot; Free civic tools</div>
 <h1>The power of the people is greater than <span class="red">the people in power.</span></h1>
 <p class="sub">Find out who represents you, know your rights in a police stop, and get answers in writing. Free tools and lessons from a combat veteran and civic educator.</p>
-<div class="cta"><a class="btn red" href="/publicservants/" data-goal="hero-find">{icon("people")} Find your public servants</a><a class="btn ghost" href="/tools/">See all free tools</a></div>
+<div class="cta"><a class="btn red" href="https://accountableusa.org/" data-goal="hero-find">{icon("people")} Find your public servants</a><a class="btn ghost" href="/tools/">See all free tools</a></div>
 <p style="margin-top:22px;font-size:15px;color:var(--stone)">Booking a speaker? <a href="/book/" class="textlink">Book Lawrence {icon("arrow", 16)}</a></p>
 </div>
 <div class="photo"><img src="img/march/nolan-dc-2026-claire-megaphone.jpg" alt="Lawrence Totimeh Jr. with a megaphone raised, leading chants at the Justice for Nolan Wells march in Washington, D.C." width="801" height="1205" fetchpriority="high"><span class="tag">Photo: @c.l.a.i.r.e.s.a.v.a.r.y</span></div>
@@ -107,11 +92,10 @@ home = head("Agent Kodak · Free civic tools and lessons from Lawrence Totimeh J
 </div></section>
 
 <section class="dark" id="nolan"><div class="wrap split">
-<div class="rev"><div class="eyebrow red">Featured case</div><h2 style="margin-top:12px">Justice for Nolan</h2>
-<p class="lede muted" style="margin-top:20px">One young man's death. One family still waiting for answers. Lesson by lesson, we use the public record to show how a death investigation works, where it breaks down, and how to ask for answers in writing.</p>
-<div class="cta" style="margin-top:30px"><a class="btn red" href="/nolan/">Go to the case hub</a><a class="btn ghost" href="/class/ontherecord/">Send the letter</a></div>
-<p class="note" style="margin-top:20px">Lawrence is an educator, not an attorney. These lessons are not legal advice.</p></div>
-<div class="rev">{lesson_card(*LESSONS[0])}</div>
+<div class="rev"><div class="eyebrow red">Justice for Nolan</div><h2 style="margin-top:12px">Ask Congress to investigate</h2>
+<p class="lede muted" style="margin-top:20px">Nolan Xavier Wells was 18. He went to Horn Island, Mississippi, on July 4, 2026, and was found in the water two days later. Both autopsies list the cause and manner of death as undetermined. His parents are asking Congress to investigate.</p>
+<div class="cta" style="margin-top:30px"><a class="btn red" href="{PETITION}" target="_blank" rel="noopener" data-goal="home-petition">Sign the petition</a><a class="btn ghost" href="/nolan/">Read more</a></div></div>
+<div class="photo rev" style="height:auto;aspect-ratio:4/3"><img src="img/march/nolan-dc-2026.jpg" alt="Marchers at Freedom Plaza in Washington, D.C. carrying Justice for Nolan Wells signs" width="1078" height="802" loading="lazy" style="object-position:50% 45%"><span class="tag">March for Nolan &middot; D.C. &middot; Nov. 1, 2026 &middot; Photo: @therealchancemeeting</span></div>
 </div></section>
 
 <section class="lt"><div class="wrap split wide-l">
@@ -124,7 +108,7 @@ home = head("Agent Kodak · Free civic tools and lessons from Lawrence Totimeh J
 ''' + FOOTER(sticky=True)
 
 # ---------------- TOOLS HUB ----------------
-tools_hub = head("Free civic tools · Agent Kodak", "Free tools for everyday people: find and save your public servants, know your rights in a police stop, send public records requests, and the Teen Playbook for all 50 states.", "tools/") + nav("tools") + f'''
+tools_hub = head("Free civic tools · Agent Kodak", "Free tools for everyday people: find and save your public servants, know your rights in a police stop, and the Teen Playbook for all 50 states.", "tools/") + nav("tools") + f'''
 <section class="dark pagehero"><div class="wrap">
 <div class="eyebrow">Free tools &middot; no sign-up &middot; no email gate</div>
 <h1>Tools for everyday people</h1>
@@ -134,7 +118,7 @@ tools_hub = head("Free civic tools · Agent Kodak", "Free tools for everyday peo
 <div class="toolgrid">{toolcards(feature_first=False, long=True)}</div>
 </div></section>
 <section class="lt"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">The accountability cycle</div><h2 style="margin-top:10px">Democracy is a project, and you are the manager.</h2></div><a class="btn red" href="/publicservants/">Start step 1</a></div>
+<div class="sec-head rev"><div><div class="eyebrow">The accountability cycle</div><h2 style="margin-top:10px">Democracy is a project, and you are the manager.</h2></div><a class="btn red" href="https://accountableusa.org/">Start step 1</a></div>
 <ol class="steps rev">
 <li class="step"><div class="n">01</div><h3>Know them</h3><p>Type your address. Save every public servant to your phone.</p></li>
 <li class="step"><div class="n">02</div><h3>Write down the promise</h3><p>Screenshot what they said they'd do. That's your baseline.</p></li>
@@ -146,9 +130,8 @@ tools_hub = head("Free civic tools · Agent Kodak", "Free tools for everyday peo
 <div class="sec-head"><div><div class="eyebrow">Also free</div><h2 style="margin-top:10px">Learn it, then use it</h2></div></div>
 <div class="toolgrid">
 <a class="toolcard" href="/class/"><span class="ic">{icon("map", 24)}</span><h3>The Classroom map</h3><p>Who holds the levers in Jackson County, Mississippi: every office, every connection, every source.</p><span class="go">Explore the map {icon("arrow", 18)}</span></a>
-<a class="toolcard" href="/nolan/#lessons"><span class="ic">{icon("play", 24)}</span><h3>School of Law lessons</h3><p>A death investigation explained from the public record, one short video at a time.</p><span class="go">Start with Lesson 1 {icon("arrow", 18)}</span></a>
-<a class="toolcard" href="/class/#teachers"><span class="ic">{icon("book", 24)}</span><h3>Teacher kits</h3><p>Student guides for middle and high school, teacher guides with answer keys, and the Stop Kit packet. Printable, no devices needed.</p><span class="go">Get the kits {icon("arrow", 18)}</span></a>
-<a class="toolcard" href="/class/ontherecord/"><span class="ic">{icon("mail", 24)}</span><h3>On the Record for Nolan</h3><p>One letter to your House member and both senators. Yes, no or silent.</p><span class="go">Send the letter {icon("arrow", 18)}</span></a>
+<a class="toolcard" href="/class/#teachers"><span class="ic">{icon("book", 24)}</span><h3>Teacher kits</h3><p>The Stop Kit teacher guide with lesson plans and answer keys, plus a printable student packet. No devices needed.</p><span class="go">Get the kits {icon("arrow", 18)}</span></a>
+<a class="toolcard" href="/nolan/"><span class="ic">{icon("mail", 24)}</span><h3>Justice for Nolan</h3><p>His parents are asking Congress to investigate the death of Nolan Xavier Wells. Add your name to the petition.</p><span class="go">Read and sign {icon("arrow", 18)}</span></a>
 </div></div></section>
 ''' + FOOT
 
@@ -257,136 +240,44 @@ def redirect_js(rules, default, canon):
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={default}"><link rel="canonical" href="{SITE}/{canon}"><script>{js}</script></head><body><p>Moved. <a href="{default}">Continue</a></p></body></html>'
 
 
-# ---------------- ACT ----------------
-STATES = [("AL","Alabama"),("AK","Alaska"),("AZ","Arizona"),("AR","Arkansas"),("CA","California"),("CO","Colorado"),("CT","Connecticut"),("DE","Delaware"),("FL","Florida"),("GA","Georgia"),("HI","Hawaii"),("ID","Idaho"),("IL","Illinois"),("IN","Indiana"),("IA","Iowa"),("KS","Kansas"),("KY","Kentucky"),("LA","Louisiana"),("ME","Maine"),("MD","Maryland"),("MA","Massachusetts"),("MI","Michigan"),("MN","Minnesota"),("MS","Mississippi"),("MO","Missouri"),("MT","Montana"),("NE","Nebraska"),("NV","Nevada"),("NH","New Hampshire"),("NJ","New Jersey"),("NM","New Mexico"),("NY","New York"),("NC","North Carolina"),("ND","North Dakota"),("OH","Ohio"),("OK","Oklahoma"),("OR","Oregon"),("PA","Pennsylvania"),("RI","Rhode Island"),("SC","South Carolina"),("SD","South Dakota"),("TN","Tennessee"),("TX","Texas"),("UT","Utah"),("VT","Vermont"),("VA","Virginia"),("WA","Washington"),("WV","West Virginia"),("WI","Wisconsin"),("WY","Wyoming"),("DC","Washington, DC")]
-STATE_OPTS = '<option value="">Choose your state</option>' + "".join(f'<option value="{c}">{n}</option>' for c, n in STATES)
-
-LETTER = """Dear [Representative / Senator NAME],
-
-I am a constituent in [CITY, STATE]. I am writing about the death of Nolan Xavier Wells, 18, found in the water off Horn Island, Mississippi, on July 6, 2026. Horn Island is managed by the National Park Service.
-
-Federal officials reportedly told PEOPLE magazine that they assisted the state investigation and found no evidence of a crime. Both the state and the independent autopsies list the cause and manner of death as undetermined.
-
-I am asking you to put three questions to the Justice Department and the National Park Service, and to send me the answers in writing:
-
-1. The FBI reportedly told PEOPLE magazine that it assisted the state investigation and found no evidence of a crime. On October 7, 2026, the President told reporters, "We're looking at that. Yes, we are." Is any federal agency investigating Mr. Wells' death right now? If the FBI only assisted Jackson County, in what capacity, and on what dates?
-
-2. Members of Congress wrote to the National Park Service asking its Investigative Services Branch to open a full investigation. Has the Park Service responded, and what did it say?
-
-3. Both autopsies say cause and manner of death are undetermined. On what evidence did the Justice Department conclude there was nothing to investigate?
-
-I am not asking anyone to be charged. I am asking for the questions to be answered on the record. If no federal agency will answer them, I ask that you request a hearing.
-
-Please reply in writing to the address below.
-
-Respectfully,
-[YOUR NAME]
-[STREET ADDRESS]
-[CITY, STATE ZIP]
-[EMAIL]"""
-
-FOIA = """FOIA Request: jurisdictional status of Horn Island, Gulf Islands National Seashore
-
-To the FOIA Officer, National Park Service:
-
-Under the Freedom of Information Act, 5 U.S.C. 552, I request copies of records that state the legislative jurisdiction status (exclusive, concurrent, partial, or proprietary) of federal lands on Horn Island, Jackson County, Mississippi, within Gulf Islands National Seashore. This includes any jurisdiction maps, cession or acceptance documents, deeds with jurisdiction notes, and the park's entry in the Department of the Interior's inventory of legislative jurisdiction.
-
-I also request any records from July 4, 2026 to the date of this request showing whether the National Park Service Investigative Services Branch opened, declined, or referred an investigation into the death of Nolan Xavier Wells, and any response to the 2026 congressional letter to the Acting Director on that subject.
-
-I am a private citizen requesting these records for non-commercial, public education use. I ask that fees be waived; if fees would exceed $25, please contact me before processing. I prefer electronic copies.
-
-Name: [YOUR NAME]
-Mailing address: [ADDRESS]
-Email: [EMAIL]
-Date: [DATE]"""
-
-def esc(s):
-    return s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
-
-nolan = head("Justice for Nolan · The case hub · Agent Kodak", "Everything on the death of Nolan Xavier Wells in one place: the School of Law lessons in order, the map of who holds the levers, the letter to Congress, and records requests. On the record.", "nolan/", "img/march/nolan-dc-2026.jpg", ogtitle="Justice for Nolan: the case hub") + nav("nolan") + f'''
+# ---------------- JUSTICE FOR NOLAN ----------------
+# Facts last checked: NOLAN_CHECKED. Keep to what both autopsies, the grand jury report and the family's petition say.
+NOLAN_CHECKED = "December 13, 2026"
+NOLAN_FACT_LIST = [  # (text, source name, url)
+    ("The state autopsy lists the cause and manner of death as undetermined. It noted bruising on the back of his head, of unknown cause, that it called not fatal.", "Mississippi Today", "https://mississippitoday.org/2026/09/24/nolan-wells-autopsy-cellphone/"),
+    ("The family's forensic pathologist, Dr. Roger A. Mitchell Jr., also ruled it undetermined and described unexplained blunt-force injuries.", "Dr. Mitchell's final report (PDF)", "https://atlantablackstar.com/wp-content/uploads/2026/09/FinalReport_Nolan_Wells.RAM_v1-1.pdf"),
+    ("In September 2026 a Jackson County grand jury returned no charges. Mississippi has no time limit on murder or manslaughter, and the case can go back to a grand jury if new evidence comes up.", "Grand jury report, Jackson County", "https://www.co.jackson.ms.us/m/newsflash/Home/Detail/1913"),
+    ("In October 2026, the Justice Department said it found no evidence of foul play. No federal investigation of the death has been announced.", "Clarion Ledger", "https://www.yahoo.com/news/us/articles/trump-says-fbi-may-look-231502893.html"),
+    ("On Dec. 2, 2026, the family and members of Congress held a news conference on Capitol Hill. Rep. Bennie Thompson said he would bring the case to the Homeland Security Committee.", "Mississippi Free Press", "https://www.mississippifreepress.org/five-months-after-nolan-wells-death-his-family-turns-to-congress-for-help/"),
+]
+NOLAN_FACTS = "\n".join(f'<li>{t} <a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for t, n, u in NOLAN_FACT_LIST)
+nolan = head("Justice for Nolan · Ask Congress to investigate · Agent Kodak", "Nolan Xavier Wells, 18, died after a July 4, 2026 trip to Horn Island, Mississippi. Both autopsies list the cause and manner of death as undetermined. His parents are asking Congress to investigate. Sign the petition.", "nolan/", "img/march/nolan-dc-2026.jpg", ogtitle="Justice for Nolan: ask Congress to investigate") + nav("nolan") + f'''
 <section class="dark pagehero two-col"><div class="wrap">
-<div><div class="eyebrow red">Justice for Nolan &middot; Nolan Xavier Wells School of Law</div>
-<h1>One case. Every tool. On the record.</h1>
-<p class="lede">Nolan Xavier Wells, 18, was found in the water off Horn Island, Mississippi, on July 6, 2026. Both autopsies list the cause and manner of death as undetermined. Here is everything we've built to understand the case and to ask for answers in writing.</p>
-<nav class="toc" aria-label="On this page"><a href="#lessons">The lessons</a><a href="#map">The map</a><a href="#act">Take action</a><a href="#letter">The letter</a><a href="#records">Records</a><a href="#doors">Every lawful door</a></nav></div>
+<div><div class="eyebrow red">Justice for Nolan</div>
+<h1>Ask Congress to investigate.</h1>
+<p class="lede">Nolan Xavier Wells, 18, went to Horn Island, Mississippi, with friends on July 4, 2026. Two days later a park ranger found him in the water off the island. Both autopsies list the cause and manner of death as undetermined. His parents are asking Congress to open an investigation.</p>
+<div class="cta" style="margin-top:28px"><a class="btn red" href="{PETITION}" target="_blank" rel="noopener" data-goal="nolan-petition">Sign the petition</a><a class="btn ghost" href="/class/">Who holds the levers</a></div></div>
 <div class="photo" style="height:auto;aspect-ratio:4/3"><img src="/img/march/nolan-dc-2026.jpg" alt="Marchers at Freedom Plaza in Washington, D.C. carrying Justice for Nolan Wells signs" width="1078" height="802" style="object-position:50% 45%"><span class="tag">March for Nolan &middot; D.C. &middot; Nov. 1, 2026 &middot; Photo: @therealchancemeeting</span></div>
 </div></section>
 
-<div class="ak-tabs" data-ak-tabs data-label="Case hub sections"><div class="ak-tp" id="lessons" data-tab="Lessons">
-<section class="light"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">The School of Law</div><h2 style="margin-top:10px">Watch the lessons in order</h2><p class="muted" style="max-width:60ch">How a death investigation works, where it breaks down, and how to ask for answers in writing. Start with Lesson 1.</p></div><a class="btn ghost" href="{PLAYLIST}" target="_blank" rel="noopener">Full playlist on YouTube</a></div>
-<div class="lessons rev" data-ak-more="3" data-ak-more-label="lessons">{"".join(lesson_card(*l) for l in LESSONS)}</div>
-<p class="note rev" style="margin-top:24px">Lawrence is an educator, not an attorney. These lessons are not legal advice.</p>
+<section class="light" id="petition"><div class="wrap split">
+<div class="rev"><div class="eyebrow">The petition</div><h2 style="margin-top:10px">Demand a congressional investigation</h2>
+<p class="lede muted" style="margin-top:18px">Nolan's parents and their lawyers at Ben Crump Law started this petition on Change.org on December 1, 2026. It asks Congress to use its power to investigate how Nolan died. Every signature goes to Congress.</p>
+<div class="cta" style="margin-top:26px"><a class="btn red" href="{PETITION}" target="_blank" rel="noopener" data-goal="nolan-petition-2">Sign on Change.org</a></div>
+<p class="note" style="margin-top:16px">The petition is run by the family and Change.org, not by this site. Change.org asks for your name and email.</p></div>
+<div class="rev"><div class="eyebrow">What the record shows</div>
+<ul class="list" style="margin-top:14px">
+{NOLAN_FACTS}
+</ul></div>
 </div></section>
 
 <section class="dark panelbg" id="map"><div class="wrap split">
 <a class="media r169 rev" href="/class/"><img src="/img/classroom.jpg" alt="Interactive map: who holds the levers in Jackson County, Mississippi" loading="lazy" style="object-position:0 0"></a>
 <div class="rev"><div class="eyebrow">The map</div><h2 style="margin-top:10px">Who holds the levers in Jackson County</h2>
-<p class="muted" style="margin-top:16px">Every office that touches a death investigation, from the island to the Governor, how each one connects back to you, and the timeline with its gaps marked.</p>
-<div class="cta" style="margin-top:26px"><a class="btn red" href="/class/">Open the map</a><a class="btn ghost" href="/class/#timeline">Timeline + gaps</a></div></div>
+<p class="muted" style="margin-top:16px">Every office that touched the investigation, from the island to the Governor, who holds each one today, and how each one connects back to the voters.</p>
+<div class="cta" style="margin-top:26px"><a class="btn red" href="/class/">Open the map</a><a class="btn ghost" href="/class/#timeline">The timeline</a></div></div>
 </div></section>
-
-</div><div class="ak-tp" id="act" data-tab="Take action">
-<section class="lt"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Take action &middot; about ten minutes</div><h2 style="margin-top:10px">Ask the questions. On the record.</h2>
-<p class="muted" style="max-width:62ch">Everything here goes to the offices that owe the public an answer. Nothing here targets a person.</p></div></div>
-<div class="toolgrid rev">
-<a class="toolcard feature" href="/class/ontherecord/" data-goal="nolan-ontherecord"><span class="ic">{icon("mail", 24)}</span><h3>Fastest: On the Record for Nolan</h3><p>Type your address once. We find your House member and both senators and fill in the letter for you. See who has answered on the public board.</p><span class="go">Send my letter {icon("arrow", 18)}</span></a>
-<a class="toolcard" href="/publicservants/"><span class="ic">{icon("people", 24)}</span><h3>Find all your officials</h3><p>Federal, state and local. Save them to your phone so you can call and write any time.</p><span class="go">Find yours {icon("arrow", 18)}</span></a>
-<a class="toolcard" href="/class/records/"><span class="ic">{icon("file", 24)}</span><h3>Records Mission</h3><p>Ready-to-send public records requests about the case, in your own words, from your own email.</p><span class="go">Start a request {icon("arrow", 18)}</span></a>
-</div>
-<p class="note rev" style="margin-top:22px">Prefer to call? The Capitol switchboard connects you to any office: <b>202-224-3121</b>. Say your name, your city, and that you are calling about the federal review of Nolan Xavier Wells' death. Then read the three questions below.</p>
-</div></section>
-
-<section class="dark" id="letter"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Or write it yourself</div><h2 style="margin-top:8px">Send the three questions</h2></div></div>
-<p class="muted rev" style="max-width:62ch">Fill in your name and city, copy the letter, and paste it into each office's contact form. Three offices, same letter. Offices count letters. They answer the ones that ask specific questions.</p>
-<form class="form rev act-form" onsubmit="return false">
-<div class="pair"><div><label for="yname">Your name</label><input id="yname" placeholder="First Last"></div><div><label for="ycity">City, State</label><input id="ycity" placeholder="Pascagoula, MS"></div></div>
-<div><label for="ltr">The letter</label><textarea id="ltr" class="tall">{esc(LETTER)}</textarea></div>
-<div class="cta"><button class="btn red" type="button" id="copyLtr">Copy letter</button><button class="btn ghost" type="button" id="dlLtr">Download .txt</button></div>
-<p class="muted" style="font-size:13px">Edit anything. Keep the three questions. Replace the bracketed parts before you send.</p>
-</form>
-</div></section>
-
-</div><div class="ak-tp" id="records" data-tab="Go further">
-<section class="light"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Request the record</div><h2 style="margin-top:8px">Ask the Park Service in writing</h2></div></div>
-<p class="muted rev" style="max-width:62ch">Door one in Lesson 6 depends on one fact nobody has published: what kind of federal land Horn Island is. A records request to the National Park Service is how a citizen gets that answer. Any person can file one. It's free for most requests.</p>
-<form class="form rev act-form" onsubmit="return false">
-<div><label for="foia">The request</label><textarea id="foia" class="tall">{esc(FOIA)}</textarea></div>
-<div class="cta"><button class="btn red" type="button" id="copyFoia">Copy request</button><a class="btn ghost" href="https://securefoia.doi.gov/" target="_blank" rel="noopener">File at Interior's FOIA portal</a><a class="btn ghost" href="https://www.foia.gov/" target="_blank" rel="noopener">Or FOIA.gov</a></div>
-<p class="muted" style="font-size:13px">Pick "National Park Service" as the agency. Save your request number. The law gives them 20 working days to respond. Keep whatever they send you. That answer is your documentation.</p>
-</form>
-</div></section>
-
-<section class="dark panelbg" id="doors" style="border-top:1px solid var(--line)"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Every lawful door</div><h2 style="margin-top:8px">Where else to take it</h2></div></div>
-<div class="cards3 rev">
-<div class="pkg"><div class="eyebrow">Oversight</div><h3 style="margin:10px 0 12px">Committees hold hearings</h3><p class="muted">The House and Senate Judiciary Committees oversee the Justice Department. The Natural Resources (House) and Energy and Natural Resources (Senate) Committees oversee the Park Service. Ask your member to request a hearing.</p><ul class="list" style="margin-top:14px"><li><a href="https://judiciary.house.gov/" target="_blank" rel="noopener">House Judiciary</a></li><li><a href="https://www.judiciary.senate.gov/" target="_blank" rel="noopener">Senate Judiciary</a></li></ul></div>
-<div class="pkg"><div class="eyebrow">Civil rights</div><h3 style="margin:10px 0 12px">Report to the Civil Rights Division</h3><p class="muted">The Justice Department's Civil Rights Division takes reports from the public. A report is not a charge. It is a record that you asked, with a date on it.</p><ul class="list" style="margin-top:14px"><li><a href="https://civilrights.justice.gov/" target="_blank" rel="noopener">civilrights.justice.gov</a></li><li><a href="https://oig.justice.gov/hotline" target="_blank" rel="noopener">DOJ Inspector General hotline</a></li></ul></div>
-<div class="pkg hot"><div class="tagline">November 3, 2026</div><div class="eyebrow" style="margin-top:6px">Vote</div><h3 style="margin:10px 0 12px">Whoever holds the gavels holds subpoena power</h3><p class="muted">The next Congress is seated January 3, 2027. Committee chairs decide who gets called to testify under oath. No party, no names here. Just the fact that your vote picks who holds the gavel.</p><ul class="list" style="margin-top:14px"><li><a href="https://vote.gov/" target="_blank" rel="noopener">Register or check your registration</a></li></ul></div>
-</div>
-<p class="muted rev" style="font-size:13px;margin-top:22px">Agent rules apply to every step: learn the law, document, vote, follow up, never harass. Our enemy is injustice, not people. I'm an educator, not an attorney. Nothing here is legal advice.</p>
-</div></section>
-</div></div>
-
-<section class="light"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Then</div><h2 style="margin-top:8px">Name your gap</h2></div></div>
-<p class="muted rev" style="max-width:62ch">When you get an answer, or no answer by the deadline, that's documentation. Keep it. Name the gap you found in the comments on the Lesson 6 video so other agents can see it. That's how the record gets built: one letter at a time.</p>
-<div class="cta rev" style="margin-top:26px"><a class="btn red" href="/class/records/">Records Mission: send a request in 3 minutes</a><a class="btn ghost" href="#lessons">Back to the lessons</a><a class="btn ghost" href="/class/">The Classroom</a></div>
-</div></section>
-<script>
-(function(){{
-var base=document.getElementById('ltr').value;
-function fill(){{var n=document.getElementById('yname').value.trim(),c=document.getElementById('ycity').value.trim();var t=base;if(n)t=t.split('[YOUR NAME]').join(n);if(c)t=t.split('[CITY, STATE]').join(c);document.getElementById('ltr').value=t}}
-document.getElementById('yname').addEventListener('input',fill);document.getElementById('ycity').addEventListener('input',fill);
-function copy(id,btn,label){{var el=document.getElementById(id);el.select();el.setSelectionRange(0,99999);var done=function(){{btn.textContent='Copied';setTimeout(function(){{btn.textContent=label}},1800)}};if(navigator.clipboard){{navigator.clipboard.writeText(el.value).then(done,function(){{document.execCommand('copy');done()}})}}else{{document.execCommand('copy');done()}}}}
-var cb=document.getElementById('copyLtr');cb.addEventListener('click',function(){{copy('ltr',cb,'Copy letter')}});
-var cf=document.getElementById('copyFoia');cf.addEventListener('click',function(){{copy('foia',cf,'Copy request')}});
-document.getElementById('dlLtr').addEventListener('click',function(){{var b=new Blob([document.getElementById('ltr').value],{{type:'text/plain'}});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='letter-nolan-xavier-wells.txt';a.click()}});
-}})();
-</script>
+<section class="light"><div class="wrap"><p class="note">Facts on this page last checked {NOLAN_CHECKED}. I'm an educator, not an attorney. Nothing here is legal advice. Our enemy is injustice, not people.</p></div></section>
 ''' + JOIN + FOOT
 
 press = head("Press · Lawrence Totimeh Jr.", "Press kit for Lawrence Totimeh Jr. (Agent Kodak): short and long bios, a downloadable photo, quick facts and media contact.", "press.html").replace("</head>", PRESS_LD + "</head>") + nav("") + '''
@@ -412,7 +303,7 @@ press = head("Press · Lawrence Totimeh Jr.", "Press kit for Lawrence Totimeh Jr
 <div class="eyebrow rev">Long bio · about 150 words</div>
 <div id="bio-long" class="rev" style="max-width:70ch;margin-top:12px">
 <p>Lawrence Totimeh Jr., known online as Agent Kodak, is a Liberian American civic educator, social justice advocate and U.S. Army combat veteran who served in Iraq. After more than ten years as an educator, he now teaches civics to the people school skipped: how government actually works, who holds power, and how ordinary people can hold it accountable.</p>
-<p style="margin-top:14px">His lessons turn public records into plain, visual explainers. His campaign On the Record for Nolan asks every member of Congress one question in writing about the death of Nolan Xavier Wells: yes, no or silent. His free Know Your Public Servants tool lets anyone type in their address and save their elected officials to their phone.</p>
+<p style="margin-top:14px">His lessons turn public records into plain, visual explainers. He supports the family of Nolan Xavier Wells in their call for a congressional investigation into his death. His free app, Accountable, shows anyone who represents them, from city council to Congress, and what they do.</p>
 <p style="margin-top:14px">Lawrence holds an M.S. from Virginia State University and has spoken at TEDxSinkor. He is based in the Washington, D.C. area. His message is simple: the power of the people is greater than the people in power.</p>
 </div>
 <div class="cta rev" style="margin-top:16px"><button class="btn ghost copybio" type="button" data-t="bio-long" style="color:var(--ink);border-color:var(--ink)">Copy long bio</button></div>
@@ -612,6 +503,9 @@ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':
 })();</script>
 ''' + JOIN + FOOT
 
+def ext_redirect(to):
+    return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved to Accountable</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{to}"><script>location.replace("{to}")</script></head><body><p>Know Your Public Servants is now the Accountable app. <a href="{to}">Continue to accountableusa.org</a></p></body></html>'
+
 def redirect(to, canon=None):
     canon = canon if canon is not None else to.lstrip("/")
     return f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Redirecting</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{SITE}/{canon}"><script>location.replace("{to}")</script></head><body><p>Moved. <a href="{to}">Continue</a></p></body></html>'
@@ -653,9 +547,8 @@ privacy = legal("privacy.html", "Privacy", "What Agent Kodak's website collects,
 <p>If you sign up, my email newsletter service keeps your address only to send you lessons. Every email has an unsubscribe link.</p>
 <h2>The free tools</h2>
 <ul class="list">
-<li><b>Know Your Public Servants:</b> your address goes to the U.S. Census Bureau's address lookup, and in some cities to the city's public map service, to find your districts. I never see it or store it. Your browser holds it until you close the tab, so On the Record can fill it in for you.</li>
-<li><b>Letters, records requests and the Stop Kit:</b> these are built in your browser. They're sent only when you press Send in your own email app or open an official form.</li>
-<li><b>Saved progress:</b> the Teen Playbook, Records Mission and your language choice are saved in your browser. Clearing your browser data erases them.</li>
+<li><b>Letters and the Stop Kit:</b> these are built in your browser. They're sent only when you press Send in your own email app or open an official form.</li>
+<li><b>Saved progress:</b> the Teen Playbook and your language choice are saved in your browser. Clearing your browser data erases them.</li>
 </ul>
 <h2>Outside services</h2>
 <p>Videos load from YouTube only when you press play. Fonts come from Google Fonts. Donations go through Cash App or PayPal, under their own privacy policies.</p>
@@ -690,10 +583,14 @@ pages = {
     "booking.html": redirect("/book/", "book/"),
     "contact.html": redirect_js({"#support": "/support.html", "#support-links": "/support.html"}, "/book/#request", "book/"),
     "follow-the-money.html": redirect("/about.html#other-work", "about.html"),
-    "act.html": redirect("/nolan/#act", "nolan/"),
-    "act/index.html": redirect("/nolan/#act", "nolan/"),
+    "act.html": redirect("/nolan/", "nolan/"),
+    "act/index.html": redirect("/nolan/", "nolan/"),
     "stop/index.html": redirect("/class/stop/", "class/stop/"),
-    "records/index.html": redirect("/class/records/", "class/records/"),
+    "records/index.html": redirect("/nolan/", "nolan/"),
+    "publicservants/index.html": ext_redirect("https://accountableusa.org/"),
+    "publicservants/v4test/index.html": ext_redirect("https://accountableusa.org/"),
+    "class/records/index.html": redirect("/nolan/", "nolan/"),
+    "class/ontherecord/index.html": redirect("/nolan/", "nolan/"),
     "community.html": redirect("/"), "systems.html": redirect("/"),
 }
 for name, html in pages.items():

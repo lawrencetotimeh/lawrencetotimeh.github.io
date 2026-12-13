@@ -40,11 +40,10 @@ def icon(name, size=20):
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths[name]}</svg>')
 
-# The four tools, used by the header, the Tools page and the homepage.
+# The three tools, used by the header, the Tools page and the homepage.
 TOOLS = [
-    ("/publicservants/", "people", "Know Your Public Servants", "Type your address. See and save everyone who represents you.", "ps"),
+    ("https://accountableusa.org/", "people", "Accountable", "See who represents you, from city council to Congress, and what they do.", "ps"),
     ("/class/stop/", "shield", "The Stop Kit", "What to do before, during and after a police stop.", "stop"),
-    ("/class/records/", "file", "Records Mission", "Ready-to-send public records requests in 3 minutes.", "records"),
     ("/playbook/", "book", "The Teen Playbook", "License, first job, taxes, turning 18. All 50 states + D.C.", "playbook"),
 ]
 
@@ -55,7 +54,7 @@ def header(active=""):
     """active: one of ps, stop, records, playbook, tools, nolan, learn, about, book"""
     def cur(key):
         return ' aria-current="page"' if key == active else ""
-    tools_on = ' data-current' if active in ("ps", "stop", "records", "playbook", "tools") else ""
+    tools_on = ' data-current' if active in ("ps", "stop", "playbook", "tools") else ""
     return f'''<!--ak:header--><div class="ak-chrome ak-head" id="ak-head"><a class="ak-skip" href="#main">Skip to content</a>
 <div class="ak-bar"><a class="ak-logo" href="/" aria-label="Agent Kodak home"><img src="/img/logo/agent-kodak-nav.png" alt="Agent Kodak" width="158" height="80"></a>
 <nav class="ak-nav" aria-label="Main"><div class="ak-dd"><button class="ak-ddbtn" type="button" aria-expanded="false" aria-controls="ak-tools"{tools_on}>Tools {icon("chev", 16)}</button>
@@ -73,7 +72,7 @@ SOCIALS = [("YouTube", "https://www.youtube.com/@AgentKodak"), ("Instagram", "ht
 def footer(sticky=False):
     tools = "".join(f'<li><a href="{h}">{t}</a></li>' for h, _, t, _, _ in TOOLS)
     soc = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SOCIALS)
-    st = f'<a class="ak-sticky ak-chrome" href="/publicservants/" data-goal="sticky-find">{icon("people")}Find your public servants</a>' if sticky else ""
+    st = f'<a class="ak-sticky ak-chrome" href="https://accountableusa.org/" data-goal="sticky-find">{icon("people")}Find your public servants</a>' if sticky else ""
     return f'''<!--ak:footer-->{st}<footer class="ak-chrome ak-foot"><div class="ak-fwrap"><div class="ak-fgrid">
 <div class="ak-signup"><strong>Get the next lesson</strong><p>New lessons and tools by email, about twice a month. Optional: everything here stays free without it.</p>
 <form novalidate><label for="ak-em" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label><input id="ak-em" type="email" name="email" placeholder="you@example.com" autocomplete="email" required><button type="submit">Sign me up</button></form><p class="ak-note" aria-live="polite"></p></div>
@@ -86,10 +85,7 @@ def footer(sticky=False):
 HAND_PAGES = {  # path: (active key, sticky phone button)
     "about.html": ("about", False),
     "class/index.html": ("learn", False),
-    "class/ontherecord/index.html": ("nolan", False),
-    "class/records/index.html": ("records", False),
     "class/stop/index.html": ("stop", False),
-    "publicservants/index.html": ("ps", False),
     "playbook/index.html": ("playbook", False),
 }
 
