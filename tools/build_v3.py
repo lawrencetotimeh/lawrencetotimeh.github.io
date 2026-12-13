@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from chrome import header, footer, icon, TOOLS, HEAD_LINKS, SITE, EMAIL
+from chrome import header, footer, icon, TOOLS, HEAD_LINKS, SITE, EMAIL, ACCOUNTABLE, APP_STORE, GOOGLE_PLAY, WATCH, LEARN
 
 ICONS = '<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
 
@@ -69,71 +69,100 @@ TOOL_LONG = {
 SEEN = '''<div class="seen" aria-label="As seen in"><div class="wrap"><div class="logos"><span class="eyebrow">As seen in</span><span class="serif">Los Angeles Times</span><span class="serif">The New York Times</span><span class="sans">ESPN</span><span class="sans">TED<span style="color:#FF4450">x</span> speaker</span></div>
 <div class="nums"><span><b>2.2M+</b>views</span><span><b>35K+</b>followers</span></div></div></div>'''
 
-home = head("Agent Kodak · Free civic tools and lessons from Lawrence Totimeh Jr.",
-            "Find your public servants, know your rights in a police stop, and get answers in writing. Free civic tools and lessons from Lawrence Totimeh Jr. (Agent Kodak), combat veteran and civic educator.", "",
-            ogtitle="The power of the people is greater than the people in power.",
-            ogdesc="Free civic tools: find your public servants, know your rights in a police stop, and get answers in writing.").replace("</head>", HOME_LD + "</head>") + nav("home") + f'''
+def lanecards(items, go):
+    return "".join(f'<a class="toolcard" href="{h}"><span class="ic">{icon(i, 24)}</span><h3>{t}</h3><p>{d}</p><span class="go">{g} {icon("arrow", 18)}</span></a>' for (h, i, t, d), g in zip(items, go))
+
+APP_BTNS = f'<a class="btn red" href="{APP_STORE}" target="_blank" rel="noopener" data-goal="appstore">Download on the App Store</a><a class="btn red" href="{GOOGLE_PLAY}" target="_blank" rel="noopener" data-goal="googleplay">Get it on Google Play</a>'
+
+HOW = '''<ol class="steps rev">
+<li class="step"><div class="n">01</div><h3>Find who represents you</h3><p>Type your address. See everyone who speaks for you, from your city council to Congress.</p></li>
+<li class="step"><div class="n">02</div><h3>Follow what you care about</h3><p>Pick the people and the issues that matter to you. Skip the rest.</p></li>
+<li class="step"><div class="n">03</div><h3>Show up when it counts</h3><p>Call, write or show up before the decision is made, not after.</p></li>
+</ol>'''
+
+home = head("Local politics, without the overwhelm · Agent Kodak",
+            "Accountable shows everyone who speaks for you, from your city council to Congress. Follow only what you care about. Plus local watch projects and free lessons from Lawrence Totimeh Jr. (Agent Kodak).", "",
+            ogtitle="Local politics, without the overwhelm.",
+            ogdesc="Accountable shows everyone who speaks for you, from your city council to Congress. Follow only what you care about.").replace("</head>", HOME_LD + "</head>") + nav("home") + f'''
 <section class="hero dark"><div class="wrap">
 <div>
-<div class="eyebrow">Agent Kodak &middot; Free civic tools</div>
-<h1>The power of the people is greater than <span class="red">the people in power.</span></h1>
-<p class="sub">Find out who represents you, know your rights in a police stop, and get answers in writing. Free tools and lessons from a combat veteran and civic educator.</p>
-<div class="cta"><a class="btn red" href="https://accountableusa.org/" data-goal="hero-find">{icon("people")} Find your public servants</a><a class="btn ghost" href="/tools/">See all free tools</a></div>
-<p style="margin-top:22px;font-size:15px;color:var(--stone)">Booking a speaker? <a href="/book/" class="textlink">Book Lawrence {icon("arrow", 16)}</a></p>
+<div class="eyebrow">Accountable &middot; free app</div>
+<h1>Local politics, <span class="red">without the overwhelm.</span></h1>
+<p class="sub">Accountable shows everyone who speaks for you, from your city council to Congress. Follow only the people and issues you care about, and know when something you care about is about to be decided.</p>
+<div class="cta">{APP_BTNS}</div>
+<p style="margin-top:14px"><a class="textlink" href="{ACCOUNTABLE}" data-goal="hero-web">Or use it on the web {icon("arrow", 16)}</a></p>
+<p style="margin-top:22px;font-size:17px;color:var(--stone)"><b style="color:#fff">You don't have to follow everything. You have to follow something.</b></p>
 </div>
 <div class="photo"><img src="img/march/nolan-dc-2026-claire-megaphone.jpg" alt="Lawrence Totimeh Jr. with a megaphone raised, leading chants at the Justice for Nolan Wells march in Washington, D.C." width="801" height="1205" fetchpriority="high"><span class="tag">Photo: @c.l.a.i.r.e.s.a.v.a.r.y</span></div>
 </div></section>
 {SEEN}
 
-<section class="lt" id="tools"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Free tools &middot; no sign-up</div><h2 style="margin-top:10px">Pick what you need</h2></div><a class="textlink" href="/tools/">All tools {icon("arrow", 18)}</a></div>
-<div class="toolgrid rev">{toolcards()}</div>
-<p class="rev" style="margin-top:22px">Teachers and students: <a class="textlink" href="/class/">explore the Classroom map {icon("arrow", 16)}</a></p>
+<section class="lt" id="how"><div class="wrap">
+<div class="sec-head rev"><div><div class="eyebrow">How it works</div><h2 style="margin-top:10px">Three steps. No homework.</h2></div><a class="btn red" href="{ACCOUNTABLE}" data-goal="how-get">Get Accountable</a></div>
+{HOW}
 </div></section>
 
-<section class="dark" id="nolan"><div class="wrap split">
-<div class="rev"><div class="eyebrow red">Justice for Nolan</div><h2 style="margin-top:12px">Ask Congress to investigate</h2>
-<p class="lede muted" style="margin-top:20px">Nolan Xavier Wells was 18. He went to Horn Island, Mississippi, on July 4, 2026, and was found in the water two days later. Both autopsies list the cause and manner of death as undetermined. His parents are asking Congress to investigate.</p>
-<div class="cta" style="margin-top:30px"><a class="btn red" href="{PETITION}" target="_blank" rel="noopener" data-goal="home-petition">Sign the petition</a><a class="btn ghost" href="/nolan/">Read more</a></div></div>
-<div class="photo rev" style="height:auto;aspect-ratio:4/3"><img src="img/march/nolan-dc-2026.jpg" alt="Marchers at Freedom Plaza in Washington, D.C. carrying Justice for Nolan Wells signs" width="1078" height="802" loading="lazy" style="object-position:50% 45%"><span class="tag">March for Nolan &middot; D.C. &middot; Nov. 1, 2026 &middot; Photo: @therealchancemeeting</span></div>
+<section class="dark" id="watch"><div class="wrap">
+<div class="sec-head rev"><div><div class="eyebrow red">Watch &middot; the receipts</div><h2 style="margin-top:10px">What it looks like when people pay attention</h2><p class="lede muted" style="margin-top:14px">Local projects that pick a place, find who holds the power, and help regular people get answers in writing.</p></div><a class="textlink" href="/watch/">All of Watch {icon("arrow", 18)}</a></div>
+<div class="toolgrid rev">{lanecards(WATCH, ["Take a mission", "Explore the map", "Sign the petition"])}</div>
 </div></section>
 
-<section class="lt"><div class="wrap split wide-l">
+<section class="lt" id="learn"><div class="wrap">
+<div class="sec-head rev"><div><div class="eyebrow">Learn &middot; free, no sign-up</div><h2 style="margin-top:10px">Know your rights. Know the system.</h2></div><a class="textlink" href="/learn/">All of Learn {icon("arrow", 18)}</a></div>
+<div class="toolgrid rev">{lanecards(LEARN, ["Open the Stop Kit", "Pick your state", "Get the guides"])}</div>
+</div></section>
+
+<section class="light"><div class="wrap split wide-l">
 <div class="rev"><div class="eyebrow">Speaking, workshops &amp; hosting</div><h2 style="margin-top:12px">Bring this to your room</h2>
-<p class="lede muted" style="margin-top:18px">Four interactive talks for people who were never taught civics, for HBCUs, high schools, churches, veteran groups and community organizations. Lawrence also hosts festivals, conferences and panels across the DMV.</p>
+<p class="lede muted" style="margin-top:18px">Interactive talks for people who were never taught civics: HBCUs, high schools, churches, veteran groups and community organizations. Lawrence also hosts festivals, conferences and panels across the DMV.</p>
 <ul class="list"><li>Democracy Is a Project, and You Are the Manager</li><li>Documentation Beats Conversation</li><li>We Paid For That</li><li>A Case Study: Nolan Xavier Wells</li></ul>
 <div class="cta" style="margin-top:30px"><a class="btn red" href="/book/">Book Lawrence</a><a class="btn ghost" href="/book/#hosting">Hosting &amp; events</a></div></div>
 <div class="media r45 rev"><img src="img/about-hosting.jpg" alt="Lawrence on the mic at an outdoor event" loading="lazy" width="1400" height="1749" style="object-position:50% 25%"></div>
 </div></section>
 ''' + FOOTER(sticky=True)
 
-# ---------------- TOOLS HUB ----------------
-tools_hub = head("Free civic tools · Agent Kodak", "Free tools for everyday people: find and save your public servants, know your rights in a police stop, and the Teen Playbook for all 50 states.", "tools/") + nav("tools") + f'''
+# ---------------- WATCH ----------------
+watch = head("Watch · Local accountability projects · Agent Kodak", "Maryland Watch, PG County, and Jackson County, Mississippi: local projects that find who holds the power and help regular people get answers in writing.", "watch/") + nav("watch") + f'''
 <section class="dark pagehero"><div class="wrap">
-<div class="eyebrow">Free tools &middot; no sign-up &middot; no email gate</div>
-<h1>Tools for everyday people</h1>
-<p class="lede">Built to be used on your phone, in the moment you need them. Every tool is free, with no sign-up.</p>
+<div class="eyebrow red">Watch &middot; the receipts</div>
+<h1>Pay attention where it counts.</h1>
+<p class="lede">Each project picks a place, finds who holds the power, and shows regular people how to get answers in writing. Documentation beats conversation.</p>
 </div></section>
 <section class="lt"><div class="wrap">
-<div class="toolgrid">{toolcards(feature_first=False, long=True)}</div>
+<div class="toolgrid">{lanecards(WATCH, ["Take a mission", "Explore the map", "Sign the petition"])}</div>
+</div></section>
+<section class="light"><div class="wrap split wide-l">
+<div><div class="eyebrow">Follow along</div><h2 style="margin-top:10px">You don't have to follow everything. You have to follow something.</h2>
+<p class="lede muted" style="margin-top:16px">Accountable shows everyone who speaks for you, from your city council to Congress. Follow only what you care about.</p>
+<div class="cta" style="margin-top:26px">{APP_BTNS}</div></div>
+<div></div>
+</div></section>
+''' + FOOT
+
+# ---------------- LEARN ----------------
+learn = head("Learn · Free civic lessons and kits · Agent Kodak", "Free, no sign-up: the Stop Kit for police stops, the Teen Playbook for all 50 states, and print-ready class guides for teachers.", "learn/") + nav("learn") + f'''
+<section class="dark pagehero"><div class="wrap">
+<div class="eyebrow">Learn &middot; free &middot; no sign-up</div>
+<h1>Know your rights. Know the system.</h1>
+<p class="lede">Built to be used on your phone, in the moment you need it, or printed for a classroom.</p>
 </div></section>
 <section class="lt"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">The accountability cycle</div><h2 style="margin-top:10px">Democracy is a project, and you are the manager.</h2></div><a class="btn red" href="https://accountableusa.org/">Start step 1</a></div>
+<div class="toolgrid">{lanecards(LEARN, ["Open the Stop Kit", "Pick your state", "Get the guides"])}</div>
+</div></section>
+<section class="lt"><div class="wrap">
+<div class="sec-head rev"><div><div class="eyebrow">The accountability cycle</div><h2 style="margin-top:10px">Democracy is a project, and you are the manager.</h2></div><a class="btn red" href="{ACCOUNTABLE}">Start step 1</a></div>
 <ol class="steps rev">
-<li class="step"><div class="n">01</div><h3>Know them</h3><p>Type your address. Save every public servant to your phone.</p></li>
+<li class="step"><div class="n">01</div><h3>Know them</h3><p>Find everyone who represents you. Accountable does it from your address.</p></li>
 <li class="step"><div class="n">02</div><h3>Write down the promise</h3><p>Screenshot what they said they'd do. That's your baseline.</p></li>
 <li class="step"><div class="n">03</div><h3>Check in</h3><p>Go to their town hall every month or every three months and ask: "You said this. Where are we?"</p></li>
 <li class="step"><div class="n">04</div><h3>Decide</h3><p>If they deliver, rehire them. If they don't, replace them.</p></li>
 </ol>
 </div></section>
 <section class="light"><div class="wrap">
-<div class="sec-head"><div><div class="eyebrow">Also free</div><h2 style="margin-top:10px">Learn it, then use it</h2></div></div>
-<div class="toolgrid">
-<a class="toolcard" href="/class/"><span class="ic">{icon("map", 24)}</span><h3>The Classroom map</h3><p>Who holds the levers in Jackson County, Mississippi: every office, every connection, every source.</p><span class="go">Explore the map {icon("arrow", 18)}</span></a>
-<a class="toolcard" href="/class/#teachers"><span class="ic">{icon("book", 24)}</span><h3>Teacher kits</h3><p>The Stop Kit teacher guide with lesson plans and answer keys, plus a printable student packet. No devices needed.</p><span class="go">Get the kits {icon("arrow", 18)}</span></a>
-<a class="toolcard" href="/nolan/"><span class="ic">{icon("mail", 24)}</span><h3>Justice for Nolan</h3><p>His parents are asking Congress to investigate the death of Nolan Xavier Wells. Add your name to the petition.</p><span class="go">Read and sign {icon("arrow", 18)}</span></a>
-</div></div></section>
+<div class="sec-head"><div><div class="eyebrow">Bring it to your room</div><h2 style="margin-top:10px">Talks and workshops</h2></div><a class="btn red" href="/book/">Book Lawrence</a></div>
+</div></section>
 ''' + FOOT
+
 
 # ---------------- BOOK ----------------
 TALKS = [
@@ -516,7 +545,7 @@ notfound = head("Page not found · Agent Kodak", "That link didn't land. Try the
 <div class="eyebrow">404 &middot; Page not found</div>
 <h1>That link didn't land.</h1>
 <p class="lede">Check the spelling, or pick where you were headed.</p>
-<div class="cta"><a class="btn red" href="/tools/">Free tools</a><a class="btn ghost" href="/nolan/">Justice for Nolan</a><a class="btn ghost" href="/">Home</a></div>
+<div class="cta"><a class="btn red" href="/learn/">Learn</a><a class="btn ghost" href="/nolan/">Justice for Nolan</a><a class="btn ghost" href="/">Home</a></div>
 </div></section>
 <section class="lt"><div class="wrap"><div class="toolgrid">{toolcards(feature_first=False)}</div></div></section>
 """ + FOOT
@@ -575,7 +604,7 @@ terms = legal("terms.html", "Terms", "The plain-language terms for using Agent K
 # are the same folder as publicservants/ and would overwrite the real tool.
 pages = {
     "404.html": notfound, "index.html": home, "press.html": press, "websites.html": websites,
-    "tools/index.html": tools_hub, "book/index.html": book, "support.html": support, "nolan/index.html": nolan,
+    "watch/index.html": watch, "learn/index.html": learn, "tools/index.html": redirect("/learn/", "learn/"), "book/index.html": book, "support.html": support, "nolan/index.html": nolan,
     "privacy.html": privacy, "terms.html": terms,
     # old addresses keep working
     "speaking.html": redirect("/book/#talks", "book/"),

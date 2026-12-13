@@ -47,44 +47,68 @@ TOOLS = [
     ("/playbook/", "book", "The Teen Playbook", "License, first job, taxes, turning 18. All 50 states + D.C.", "playbook"),
 ]
 
+ACCOUNTABLE = "https://accountableusa.org/"
+APP_STORE = "https://apps.apple.com/us/app/accountable-usa/id6833307790"
+GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=app.accountable"
+
+# The three lanes of the site: Accountable (follow), Watch (the receipts), Learn (the training).
+WATCH = [
+    ("https://watch.agentkodak.com/pg-county/", "file", "Maryland Watch: PG County", "Public records missions on where Prince George's County money went."),
+    ("/class/", "map", "Jackson County, Mississippi", "Who holds the levers: every office in the Nolan Wells investigation."),
+    ("/nolan/", "heart", "Justice for Nolan", "His parents are asking Congress to investigate. Sign the petition."),
+]
+LEARN = [
+    ("/class/stop/", "shield", "The Stop Kit", "What to do before, during and after a police stop."),
+    ("/playbook/", "book", "The Teen Playbook", "License, first job, taxes, turning 18. All 50 states + D.C."),
+    ("/class/#teachers", "book", "For teachers", "Print-ready class guides. No devices needed."),
+]
+
+def _links(items):
+    return "".join(f'<a class="ak-tool" href="{h}"><span class="ak-ic">{icon(i)}</span><span><b>{t}</b><span>{d}</span></span></a>' for h, i, t, d in items)
+
 def _tool_links():
-    return "".join(f'<a class="ak-tool" href="{h}"><span class="ak-ic">{icon(i)}</span><span><b>{t}</b><span>{d}</span></span></a>' for h, i, t, d, _ in TOOLS)
+    return _links([(h, i, t, d) for h, i, t, d, _ in TOOLS])
 
 def header(active=""):
-    """active: one of ps, stop, records, playbook, tools, nolan, learn, about, book"""
+    """active: one of watch, nolan, learn, stop, playbook, tools, about, book"""
     def cur(key):
         return ' aria-current="page"' if key == active else ""
-    tools_on = ' data-current' if active in ("ps", "stop", "playbook", "tools") else ""
+    watch_on = ' aria-current="page"' if active in ("watch", "nolan") else ""
+    learn_on = ' data-current' if active in ("learn", "stop", "playbook", "tools") else ""
     return f'''<!--ak:header--><div class="ak-chrome ak-head" id="ak-head"><a class="ak-skip" href="#main">Skip to content</a>
 <div class="ak-bar"><a class="ak-logo" href="/" aria-label="Agent Kodak home"><img src="/img/logo/agent-kodak-nav.png" alt="Agent Kodak" width="158" height="80"></a>
-<nav class="ak-nav" aria-label="Main"><div class="ak-dd"><button class="ak-ddbtn" type="button" aria-expanded="false" aria-controls="ak-tools"{tools_on}>Tools {icon("chev", 16)}</button>
-<div class="ak-ddpanel" id="ak-tools">{_tool_links()}<a class="ak-ddall" href="/tools/">All free tools &rarr;</a></div></div>
-<a href="/nolan/"{cur("nolan")}>Justice for Nolan</a><a href="/class/"{cur("learn")}>Learn</a><a href="/about.html"{cur("about")}>About</a></nav>
+<nav class="ak-nav" aria-label="Main"><a href="{ACCOUNTABLE}" data-goal="nav-accountable">Accountable</a><a href="/watch/"{watch_on}>Watch</a>
+<div class="ak-dd"><button class="ak-ddbtn" type="button" aria-expanded="false" aria-controls="ak-tools"{learn_on}>Learn {icon("chev", 16)}</button>
+<div class="ak-ddpanel" id="ak-tools">{_links(LEARN)}<a class="ak-ddall" href="/learn/">Everything in Learn &rarr;</a></div></div>
+<a href="/about.html"{cur("about")}>About</a></nav>
 <a class="ak-cta" href="/book/"{cur("book")}>Book Lawrence</a>
 <button class="ak-menubtn" type="button" aria-expanded="false" aria-controls="ak-mobile" aria-label="Open menu"><span class="ak-i-open">{icon("menu", 22)}</span><span class="ak-i-close" style="display:none">{icon("close", 22)}</span></button></div>
-<div class="ak-mobile" id="ak-mobile" hidden><h2>Free tools</h2>{_tool_links()}
-<h2>More</h2><a href="/nolan/">Justice for Nolan</a><a href="/class/">Learn</a><a href="/about.html">About</a><a href="/support.html">Support the work</a>
+<div class="ak-mobile" id="ak-mobile" hidden>{_links([(ACCOUNTABLE, "people", "Accountable", "Local politics, without the overwhelm. Free app.")])}
+<h2>Watch</h2>{_links(WATCH)}
+<h2>Learn</h2>{_links(LEARN)}
+<h2>More</h2><a href="/about.html">About</a><a href="/press.html">Press kit</a><a href="/support.html">Support the work</a>
 <a class="ak-cta" href="/book/">Book Lawrence</a></div></div><!--/ak:header-->'''
 
 SOCIALS = [("YouTube", "https://www.youtube.com/@AgentKodak"), ("Instagram", "https://www.instagram.com/AgentKodak"),
            ("TikTok", "https://www.tiktok.com/@AgentKodak"), ("Facebook", "https://www.facebook.com/AgentKodak")]
 
 def footer(sticky=False):
-    tools = "".join(f'<li><a href="{h}">{t}</a></li>' for h, _, t, _, _ in TOOLS)
+    watch = "".join(f'<li><a href="{h}">{t}</a></li>' for h, _, t, _ in WATCH)
+    learn = "".join(f'<li><a href="{h}">{t}</a></li>' for h, _, t, _ in LEARN)
     soc = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SOCIALS)
-    st = f'<a class="ak-sticky ak-chrome" href="https://accountableusa.org/" data-goal="sticky-find">{icon("people")}Find your public servants</a>' if sticky else ""
+    st = f'<a class="ak-sticky ak-chrome" href="{ACCOUNTABLE}" data-goal="sticky-find">{icon("people")}Get Accountable, the free app</a>' if sticky else ""
     return f'''<!--ak:footer-->{st}<footer class="ak-chrome ak-foot"><div class="ak-fwrap"><div class="ak-fgrid">
-<div class="ak-signup"><strong>Get the next lesson</strong><p>New lessons and tools by email, about twice a month. Optional: everything here stays free without it.</p>
+<div class="ak-signup"><strong>Get the next update</strong><p>What we're watching and what you can do about it, by email about twice a month. Optional: everything here stays free without it.</p>
 <form novalidate><label for="ak-em" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label><input id="ak-em" type="email" name="email" placeholder="you@example.com" autocomplete="email" required><button type="submit">Sign me up</button></form><p class="ak-note" aria-live="polite"></p></div>
-<div><h2>Free tools</h2><ul>{tools}<li><a href="/tools/">All tools</a></li></ul></div>
-<div><h2>Learn &amp; act</h2><ul><li><a href="/nolan/">Justice for Nolan</a></li><li><a href="/class/">The Classroom</a></li><li><a href="/class/#teachers">For teachers</a></li><li><a href="/book/">Book Lawrence</a></li><li><a href="/about.html">About</a></li><li><a href="/press.html">Press kit</a></li><li><a href="/support.html">Support the work</a></li></ul></div>
+<div><h2>Watch</h2><ul><li><a href="{ACCOUNTABLE}">Accountable app</a></li>{watch}<li><a href="/watch/">All of Watch</a></li></ul></div>
+<div><h2>Learn</h2><ul>{learn}<li><a href="/learn/">All of Learn</a></li><li><a href="/book/">Book Lawrence</a></li><li><a href="/about.html">About</a></li><li><a href="/press.html">Press kit</a></li><li><a href="/support.html">Support the work</a></li></ul></div>
 <div><h2>Follow @AgentKodak</h2><ul>{soc}<li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div></div>
-<div class="ak-fbottom"><span>&copy; <span class="ak-year">2026</span> Lawrence Totimeh Jr. &middot; Agent Kodak</span><span>I'm an educator, not an attorney. Nothing here is legal advice. <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></span></div></div></footer><!--/ak:footer-->'''
+<div class="ak-fbottom"><span>&copy; <span class="ak-year">2026</span> Lawrence Totimeh Jr. &middot; Agent Kodak &middot; The power of the people is greater than the people in power.</span><span>I'm an educator, not an attorney. Nothing here is legal advice. <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></span></div></div></footer><!--/ak:footer-->'''
 
 # ---------- applying to hand-made pages ----------
 HAND_PAGES = {  # path: (active key, sticky phone button)
     "about.html": ("about", False),
-    "class/index.html": ("learn", False),
+    "class/index.html": ("watch", False),
     "class/stop/index.html": ("stop", False),
     "playbook/index.html": ("playbook", False),
 }
