@@ -103,16 +103,7 @@ home = head("Agent Kodak · Free civic tools and lessons from Lawrence Totimeh J
 <section class="lt" id="tools"><div class="wrap">
 <div class="sec-head rev"><div><div class="eyebrow">Free tools &middot; no sign-up</div><h2 style="margin-top:10px">Pick what you need</h2></div><a class="textlink" href="/tools/">All tools {icon("arrow", 18)}</a></div>
 <div class="toolgrid rev">{toolcards()}</div>
-</div></section>
-
-<section class="light"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">The accountability cycle</div><h2 style="margin-top:10px">Democracy is a project, and you are the manager.</h2></div><a class="btn red" href="/publicservants/">Start step 1</a></div>
-<ol class="steps rev">
-<li class="step"><div class="n">01</div><h3>Know them</h3><p>Type your address. Save every public servant to your phone.</p></li>
-<li class="step"><div class="n">02</div><h3>Write down the promise</h3><p>Screenshot what they said they'd do. That's your baseline.</p></li>
-<li class="step"><div class="n">03</div><h3>Check in</h3><p>Go to their town hall every month or every three months and ask: "You said this. Where are we?"</p></li>
-<li class="step"><div class="n">04</div><h3>Decide</h3><p>If they deliver, rehire them. If they don't, replace them.</p></li>
-</ol>
+<p class="rev" style="margin-top:22px">Teachers and students: <a class="textlink" href="/class/">explore the Classroom map {icon("arrow", 16)}</a></p>
 </div></section>
 
 <section class="dark" id="nolan"><div class="wrap split">
@@ -122,22 +113,6 @@ home = head("Agent Kodak · Free civic tools and lessons from Lawrence Totimeh J
 <p class="note" style="margin-top:20px">Lawrence is an educator, not an attorney. These lessons are not legal advice.</p></div>
 <div class="rev">{lesson_card(*LESSONS[0])}</div>
 </div></section>
-
-<section class="light"><div class="wrap split">
-<a class="media r169 rev" href="/class/" style="border:1px solid var(--ltline)"><img src="img/classroom.jpg" alt="The Classroom: an interactive map of who holds the levers in Jackson County, Mississippi" loading="lazy" style="object-position:0 0"></a>
-<div class="rev"><div class="eyebrow">The Classroom &middot; for students and teachers</div><h2 style="margin-top:12px">See who holds the levers</h2>
-<p class="lede muted" style="margin-top:18px">Every office, every connection, every source. An interactive map of one Mississippi county, with lessons, a timeline, a quiz and free lesson kits for teachers.</p>
-<div class="cta" style="margin-top:28px"><a class="btn red" href="/class/">Explore the map</a><a class="btn ghost" href="/class/#teachers">Teacher kits</a></div></div>
-</div></section>
-
-<section class="dark panelbg"><div class="wrap">
-<div class="split rev" style="align-items:end;margin-bottom:44px"><h2>From Trayvon to George Floyd to Nolan Wells. <span style="color:#FF4450">The tools have grown.</span></h2>
-<p class="muted">For more than a decade, Lawrence has documented on the street and taught in the classroom. In Los Angeles on May 29, 2020, his photo led the <a href="https://enewspaper.latimes.com/infinity/article_share.aspx?guid=488bfc92-522a-47c3-af19-0da51f0909b4" target="_blank" rel="noopener">Los Angeles Times investigation</a> into police tactics at the George Floyd protests.</p></div>
-<div class="frames rev">
-<figure><img src="img/action1/image.jpg" alt="Lawrence face to face with a police line at the 2020 protests in Los Angeles" loading="lazy"><figcaption><b>Los Angeles Times</b> &middot; lead photo, May 29, 2020</figcaption></figure>
-<figure><img src="img/action2/image.jpg" alt="Lawrence marching with a raised fist, as posted by The New York Times" loading="lazy" style="object-position:50% 38%"><figcaption><b>The New York Times</b> &middot; 2020</figcaption></figure>
-<figure><img src="img/action3/image.jpg" alt="Lawrence at a police line, as aired on ESPN's First Take" loading="lazy" style="object-position:50% 40%"><figcaption><b>ESPN First Take</b> &middot; 2020</figcaption></figure>
-</div></div></section>
 
 <section class="lt"><div class="wrap split wide-l">
 <div class="rev"><div class="eyebrow">Speaking, workshops &amp; hosting</div><h2 style="margin-top:12px">Bring this to your room</h2>
@@ -157,6 +132,15 @@ tools_hub = head("Free civic tools · Agent Kodak", "Free tools for everyday peo
 </div></section>
 <section class="lt"><div class="wrap">
 <div class="toolgrid">{toolcards(feature_first=False, long=True)}</div>
+</div></section>
+<section class="lt"><div class="wrap">
+<div class="sec-head rev"><div><div class="eyebrow">The accountability cycle</div><h2 style="margin-top:10px">Democracy is a project, and you are the manager.</h2></div><a class="btn red" href="/publicservants/">Start step 1</a></div>
+<ol class="steps rev">
+<li class="step"><div class="n">01</div><h3>Know them</h3><p>Type your address. Save every public servant to your phone.</p></li>
+<li class="step"><div class="n">02</div><h3>Write down the promise</h3><p>Screenshot what they said they'd do. That's your baseline.</p></li>
+<li class="step"><div class="n">03</div><h3>Check in</h3><p>Go to their town hall every month or every three months and ask: "You said this. Where are we?"</p></li>
+<li class="step"><div class="n">04</div><h3>Decide</h3><p>If they deliver, rehire them. If they don't, replace them.</p></li>
+</ol>
 </div></section>
 <section class="light"><div class="wrap">
 <div class="sec-head"><div><div class="eyebrow">Also free</div><h2 style="margin-top:10px">Learn it, then use it</h2></div></div>
@@ -186,7 +170,8 @@ book = head("Book Lawrence · Talks, workshops and hosting · Agent Kodak", "Boo
 <div class="photo" style="height:auto;aspect-ratio:4/5"><img src="/img/march/nolan-dc-2026-claire-portrait.jpg" alt="Lawrence Totimeh Jr. holding a megaphone at the Justice for Nolan Wells march in Washington, D.C." width="900" height="1353" style="object-position:50% 0"><span class="tag">Photo: Claire Savary</span></div>
 </div></section>
 
-<section class="light" id="talks" style="padding-bottom:72px"><div class="wrap">
+<div class="ak-tabs" data-ak-tabs data-label="Booking sections"><div class="ak-tp" id="talks" data-tab="Talks">
+<section class="light" style="padding-bottom:72px"><div class="wrap">
 <nav class="tabs" aria-label="Booking options"><a class="on" href="#talks">Talks &amp; workshops</a><a href="#hosting">Hosting &amp; events</a><a href="#request">Request a date</a></nav>
 <div class="sec-head" style="margin-top:44px"><div><div class="eyebrow">Four talks</div><h2 style="margin-top:10px">Interactive, and adaptable for teens or adults</h2></div></div>
 <div class="talks">{talks_html}</div>
@@ -197,7 +182,8 @@ book = head("Book Lawrence · Talks, workshops and hosting · Agent Kodak", "Boo
 </div>
 </div></section>
 
-<section class="dark" id="hosting"><div class="wrap">
+</div><div class="ak-tp" id="hosting" data-tab="Hosting and events">
+<section class="dark"><div class="wrap">
 <div class="split" style="align-items:start">
 <div><div class="eyebrow">Hosting &amp; events</div><h2 style="margin-top:10px">The host who runs the room</h2>
 <p class="lede muted" style="margin-top:18px">The DJ runs the music. He runs the room: grand entrances, toasts, transitions, timelines and the energy in between. Festivals, conferences, panels, weddings, banquets and community events across the DMV, solo or with DMV City Slickerz.</p></div>
@@ -209,6 +195,7 @@ book = head("Book Lawrence · Talks, workshops and hosting · Agent Kodak", "Boo
 <div class="pkg"><div class="eyebrow">The Full Day</div><ul class="list" style="margin-top:6px"><li>Everything in The Wedding Host</li><li>Rehearsal attendance and ceremony support</li><li>Extended coverage into the after-party</li><li>Your day, carried start to finish</li></ul></div>
 </div>
 </div></section>
+</div></div>
 
 <section class="lt contact" id="request"><div class="wrap">
 <div><div class="eyebrow">Request a date</div><h2 style="margin-top:10px">Tell me about your room</h2>
@@ -325,9 +312,10 @@ nolan = head("Justice for Nolan · The case hub · Agent Kodak", "Everything on 
 <div class="photo" style="height:auto;aspect-ratio:4/3"><img src="/img/march/nolan-dc-2026.jpg" alt="Marchers at Freedom Plaza in Washington, D.C. carrying Justice for Nolan Wells signs" width="1078" height="802" style="object-position:50% 45%"><span class="tag">March for Nolan &middot; D.C. &middot; Nov. 1, 2026 &middot; Photo: @therealchancemeeting</span></div>
 </div></section>
 
-<section class="light" id="lessons"><div class="wrap">
+<div class="ak-tabs" data-ak-tabs data-label="Case hub sections"><div class="ak-tp" id="lessons" data-tab="Lessons">
+<section class="light"><div class="wrap">
 <div class="sec-head rev"><div><div class="eyebrow">The School of Law</div><h2 style="margin-top:10px">Watch the lessons in order</h2><p class="muted" style="max-width:60ch">How a death investigation works, where it breaks down, and how to ask for answers in writing. Start with Lesson 1.</p></div><a class="btn ghost" href="{PLAYLIST}" target="_blank" rel="noopener">Full playlist on YouTube</a></div>
-<div class="lessons rev">{"".join(lesson_card(*l) for l in LESSONS)}</div>
+<div class="lessons rev" data-ak-more="3" data-ak-more-label="lessons">{"".join(lesson_card(*l) for l in LESSONS)}</div>
 <p class="note rev" style="margin-top:24px">Lawrence is an educator, not an attorney. These lessons are not legal advice.</p>
 </div></section>
 
@@ -338,7 +326,8 @@ nolan = head("Justice for Nolan · The case hub · Agent Kodak", "Everything on 
 <div class="cta" style="margin-top:26px"><a class="btn red" href="/class/">Open the map</a><a class="btn ghost" href="/class/#timeline">Timeline + gaps</a></div></div>
 </div></section>
 
-<section class="lt" id="act"><div class="wrap">
+</div><div class="ak-tp" id="act" data-tab="Take action">
+<section class="lt"><div class="wrap">
 <div class="sec-head rev"><div><div class="eyebrow">Take action &middot; about ten minutes</div><h2 style="margin-top:10px">Ask the questions. On the record.</h2>
 <p class="muted" style="max-width:62ch">Everything here goes to the offices that owe the public an answer. Nothing here targets a person.</p></div></div>
 <div class="toolgrid rev">
@@ -360,7 +349,8 @@ nolan = head("Justice for Nolan · The case hub · Agent Kodak", "Everything on 
 </form>
 </div></section>
 
-<section class="light" id="records"><div class="wrap">
+</div><div class="ak-tp" id="records" data-tab="Go further">
+<section class="light"><div class="wrap">
 <div class="sec-head rev"><div><div class="eyebrow">Request the record</div><h2 style="margin-top:8px">Ask the Park Service in writing</h2></div></div>
 <p class="muted rev" style="max-width:62ch">Door one in Lesson 6 depends on one fact nobody has published: what kind of federal land Horn Island is. A records request to the National Park Service is how a citizen gets that answer. Any person can file one. It's free for most requests.</p>
 <form class="form rev act-form" onsubmit="return false">
@@ -379,6 +369,7 @@ nolan = head("Justice for Nolan · The case hub · Agent Kodak", "Everything on 
 </div>
 <p class="muted rev" style="font-size:13px;margin-top:22px">Agent rules apply to every step: learn the law, document, vote, follow up, never harass. Our enemy is injustice, not people. I'm an educator, not an attorney. Nothing here is legal advice.</p>
 </div></section>
+</div></div>
 
 <section class="light"><div class="wrap">
 <div class="sec-head rev"><div><div class="eyebrow">Then</div><h2 style="margin-top:8px">Name your gap</h2></div></div>
@@ -404,7 +395,7 @@ press = head("Press · Lawrence Totimeh Jr.", "Press kit for Lawrence Totimeh Jr
 <h1>Press kit</h1>
 <p class="lede">Bios, a photo and quick facts for stories, introductions and event programs. For interviews and requests, email <a href="mailto:hello@lawrencetotimeh.com?subject=Press%20request" style="color:var(--paper)">hello@lawrencetotimeh.com</a> with your outlet and deadline.</p>
 </div></section>
-
+<div class="ak-tabs" data-ak-tabs data-label="Press kit sections"><div class="ak-tp" id="bios" data-tab="Bios and facts">
 <section class="light"><div class="wrap two">
 <div class="rev">
 <div class="eyebrow">Short bio · about 60 words</div>
@@ -415,36 +406,6 @@ press = head("Press · Lawrence Totimeh Jr.", "Press kit for Lawrence Totimeh Jr
 <div class="cta" style="margin-top:16px"><button class="btn ghost copybio" type="button" data-t="bio-fr" style="color:var(--ink);border-color:var(--ink)">Copier la biographie</button></div>
 </div>
 <div class="photo rev"><img src="img/hero/image.jpg" alt="Lawrence Totimeh Jr. in a gray suit with a Liberian flag lapel pin" width="1206" height="1809" loading="lazy"><div class="tag">Official photo</div></div>
-</div></section>
-
-<section class="light lt"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Photo</div><h2 style="margin-top:8px">Photos</h2></div></div>
-<p class="muted rev">Free to use with stories about Lawrence and his work. Credit the official photo: Courtesy of Lawrence Totimeh Jr.</p>
-<div class="cta rev" style="margin-top:18px"><a class="btn red" href="img/hero/image.jpg" download="Lawrence-Totimeh-Jr.jpg">Download photo (JPG, 1206 x 1809)</a></div>
-<div class="rev" style="margin-top:34px;max-width:420px"><img src="img/march/nolan-dc-2026-claire-portrait.jpg" alt="Portrait of Lawrence Totimeh Jr. holding a megaphone at the Justice for Nolan Wells march in Washington, D.C." width="900" height="1353" loading="lazy" style="width:100%;height:auto;display:block"></div>
-<p class="muted" style="margin-top:10px;font-size:14px">Portrait at the Justice for Nolan Wells march, Washington, D.C., Nov. 1, 2026. Photo credit (required): Claire Savary, @c.l.a.i.r.e.s.a.v.a.r.y, clairesavary.com.</p>
-<div class="cta" style="margin-top:12px"><a class="btn ghost" href="img/march/nolan-dc-2026-claire-portrait.jpg" download="Lawrence-Totimeh-Jr-portrait-Claire-Savary.jpg" style="color:var(--ink);border-color:var(--ink)">Download portrait (JPG, 900 x 1353)</a></div>
-<div class="rev" style="margin-top:34px;max-width:760px"><img src="img/march/nolan-dc-2026.jpg" alt="Marchers in Washington, D.C. carrying Justice for Nolan Wells signs" width="1078" height="802" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--ltline)">
-<p class="muted" style="margin-top:10px;font-size:14px">March for Nolan Xavier Wells ("One March. Fifty States."), Freedom Plaza, Washington, D.C., Nov. 1, 2026. Lead organizer: Tyler. Photo credit (required): @therealchancemeeting. Web size; for a full-size file, email hello@lawrencetotimeh.com.</p>
-<div class="cta" style="margin-top:12px"><a class="btn ghost" href="img/march/nolan-dc-2026.jpg" download="Justice-for-Nolan-Wells-DC-march.jpg" style="color:var(--ink);border-color:var(--ink)">Download march photo (JPG, 1078 x 802)</a></div></div>
-<div class="rev" style="margin-top:34px;max-width:760px"><img src="img/march/nolan-dc-2026-megaphone.jpg" alt="Lawrence leading chants on a megaphone at the Justice for Nolan Wells march in Washington, D.C." width="1058" height="801" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--ltline)">
-<p class="muted" style="margin-top:10px;font-size:14px">Lawrence on the megaphone at the Justice for Nolan Wells march, Washington, D.C., Nov. 1, 2026. Photo credit (required): Bill Lee Photography, @billleephotography. Web size.</p>
-<div class="cta" style="margin-top:12px"><a class="btn ghost" href="img/march/nolan-dc-2026-megaphone.jpg" download="Lawrence-Totimeh-megaphone-DC-march.jpg" style="color:var(--ink);border-color:var(--ink)">Download megaphone photo (JPG, 1058 x 801)</a></div></div>
-<div class="rev" style="margin-top:34px">
-<p class="muted" style="font-size:14px;max-width:760px">More from the Justice for Nolan Wells march, Washington, D.C., Nov. 1, 2026. Photo credit (required): @c.l.a.i.r.e.s.a.v.a.r.y on Instagram. Web size.</p>
-<style>.claire3{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:16px;align-items:start;margin-top:14px}@media(max-width:760px){.claire3{grid-template-columns:1fr}}</style>
-<div class="claire3"><figure style="margin:0"><img src="img/march/nolan-dc-2026-claire-megaphone.jpg" alt="Lawrence Totimeh Jr. with a megaphone raised at the Justice for Nolan Wells march" width="801" height="1205" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--ltline)"><figcaption class="cta" style="margin-top:10px"><a class="btn ghost" href="img/march/nolan-dc-2026-claire-megaphone.jpg" download="Lawrence-Totimeh-megaphone-color.jpg" style="color:var(--ink);border-color:var(--ink)">Download (801 x 1205)</a></figcaption></figure><figure style="margin:0"><img src="img/march/nolan-dc-2026-claire-crowd.jpg" alt="Lawrence Totimeh Jr. leading chants in the crowd at the Justice for Nolan Wells march" width="1206" height="800" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--ltline)"><figcaption class="cta" style="margin-top:10px"><a class="btn ghost" href="img/march/nolan-dc-2026-claire-crowd.jpg" download="Lawrence-Totimeh-march-crowd.jpg" style="color:var(--ink);border-color:var(--ink)">Download (1206 x 800)</a></figcaption></figure><figure style="margin:0"><img src="img/march/nolan-dc-2026-claire-kohen.jpg" alt="Lawrence Totimeh Jr. on the megaphone with Justice for Nolan Wells and Justice for Kohen Wiley signs behind him" width="801" height="1205" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--ltline)"><figcaption class="cta" style="margin-top:10px"><a class="btn ghost" href="img/march/nolan-dc-2026-claire-kohen.jpg" download="Lawrence-Totimeh-march-signs.jpg" style="color:var(--ink);border-color:var(--ink)">Download (801 x 1205)</a></figcaption></figure></div></div>
-</div></section>
-
-<section class="dark" id="logo"><div class="wrap">
-<div class="sec-head rev"><div><div class="eyebrow">Logo</div><h2 style="margin-top:8px">The Agent Kodak logo</h2></div></div>
-<p class="muted rev" style="max-width:62ch">Use the white logo on dark backgrounds and the black logo on light ones. Use the all-white version on busy photos. Please don't stretch it, recolor it or add effects.</p>
-<div class="rev" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px">
-<figure style="margin:0;background:#0A0A0B;border:1px solid var(--line);padding:26px"><img src="img/logo/agent-kodak-logo-white.png" alt="Agent Kodak logo, white" loading="lazy" style="width:100%;height:auto"><figcaption class="muted" style="font-size:13px;margin-top:12px"><a href="img/logo/agent-kodak-logo-white.png" download style="color:var(--paper)">White, for dark backgrounds (PNG)</a></figcaption></figure>
-<figure style="margin:0;background:#F2EFE9;padding:26px"><img src="img/logo/agent-kodak-logo-black.png" alt="Agent Kodak logo, black" loading="lazy" style="width:100%;height:auto"><figcaption style="font-size:13px;margin-top:12px"><a href="img/logo/agent-kodak-logo-black.png" download style="color:#0A0A0B">Black, for light backgrounds (PNG)</a></figcaption></figure>
-<figure style="margin:0;background:#5a5a5e;padding:26px"><img src="img/logo/agent-kodak-logo-allwhite.png" alt="Agent Kodak logo, all white" loading="lazy" style="width:100%;height:auto"><figcaption style="font-size:13px;margin-top:12px"><a href="img/logo/agent-kodak-logo-allwhite.png" download style="color:#fff">All white, for photos and one-color print (PNG)</a></figcaption></figure>
-<figure style="margin:0;background:#0A0A0B;border:1px solid var(--line);padding:26px;text-align:center"><img src="img/logo/ak-mark-white.png" alt="AK mark" loading="lazy" style="height:150px;width:auto"><figcaption class="muted" style="font-size:13px;margin-top:12px"><a href="img/logo/ak-mark-white.png" download style="color:var(--paper)">AK mark, white</a> · <a href="img/logo/ak-mark-black.png" download style="color:var(--paper)">black</a> · <a href="img/logo/ak-profile-dark-1080.png" download style="color:var(--paper)">square profile picture</a></figcaption></figure>
-</div>
 </div></section>
 
 <section class="light"><div class="wrap">
@@ -479,6 +440,46 @@ press = head("Press · Lawrence Totimeh Jr.", "Press kit for Lawrence Totimeh Jr
 <div class="cta" style="margin-top:26px"><a class="btn red" href="speaker-sheet.pdf">Speaker sheet (PDF)</a><a class="btn ghost" href="about.html">Full story</a></div>
 </div>
 </div></section>
+</div><div class="ak-tp" id="photos" data-tab="Photos and logo">
+<section class="light lt"><div class="wrap">
+<div class="sec-head rev"><div><div class="eyebrow">Photo</div><h2 style="margin-top:8px">Photos</h2></div></div>
+<p class="muted rev">Free to use with stories about Lawrence and his work. Credit the official photo: Courtesy of Lawrence Totimeh Jr.</p>
+<div class="cta rev" style="margin-top:18px"><a class="btn red" href="img/hero/image.jpg" download="Lawrence-Totimeh-Jr.jpg">Download photo (JPG, 1206 x 1809)</a></div>
+<div class="rev" style="margin-top:34px;max-width:420px"><img src="img/march/nolan-dc-2026-claire-portrait.jpg" alt="Portrait of Lawrence Totimeh Jr. holding a megaphone at the Justice for Nolan Wells march in Washington, D.C." width="900" height="1353" loading="lazy" style="width:100%;height:auto;display:block"></div>
+<p class="muted" style="margin-top:10px;font-size:14px">Portrait at the Justice for Nolan Wells march, Washington, D.C., Nov. 1, 2026. Photo credit (required): Claire Savary, @c.l.a.i.r.e.s.a.v.a.r.y, clairesavary.com.</p>
+<div class="cta" style="margin-top:12px"><a class="btn ghost" href="img/march/nolan-dc-2026-claire-portrait.jpg" download="Lawrence-Totimeh-Jr-portrait-Claire-Savary.jpg" style="color:var(--ink);border-color:var(--ink)">Download portrait (JPG, 900 x 1353)</a></div>
+<div class="rev" style="margin-top:34px;max-width:760px"><img src="img/march/nolan-dc-2026.jpg" alt="Marchers in Washington, D.C. carrying Justice for Nolan Wells signs" width="1078" height="802" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--ltline)">
+<p class="muted" style="margin-top:10px;font-size:14px">March for Nolan Xavier Wells ("One March. Fifty States."), Freedom Plaza, Washington, D.C., Nov. 1, 2026. Lead organizer: Tyler. Photo credit (required): @therealchancemeeting. Web size; for a full-size file, email hello@lawrencetotimeh.com.</p>
+<div class="cta" style="margin-top:12px"><a class="btn ghost" href="img/march/nolan-dc-2026.jpg" download="Justice-for-Nolan-Wells-DC-march.jpg" style="color:var(--ink);border-color:var(--ink)">Download march photo (JPG, 1078 x 802)</a></div></div>
+<div class="rev" style="margin-top:34px;max-width:760px"><img src="img/march/nolan-dc-2026-megaphone.jpg" alt="Lawrence leading chants on a megaphone at the Justice for Nolan Wells march in Washington, D.C." width="1058" height="801" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--ltline)">
+<p class="muted" style="margin-top:10px;font-size:14px">Lawrence on the megaphone at the Justice for Nolan Wells march, Washington, D.C., Nov. 1, 2026. Photo credit (required): Bill Lee Photography, @billleephotography. Web size.</p>
+<div class="cta" style="margin-top:12px"><a class="btn ghost" href="img/march/nolan-dc-2026-megaphone.jpg" download="Lawrence-Totimeh-megaphone-DC-march.jpg" style="color:var(--ink);border-color:var(--ink)">Download megaphone photo (JPG, 1058 x 801)</a></div></div>
+<div class="rev" style="margin-top:34px">
+<p class="muted" style="font-size:14px;max-width:760px">More from the Justice for Nolan Wells march, Washington, D.C., Nov. 1, 2026. Photo credit (required): @c.l.a.i.r.e.s.a.v.a.r.y on Instagram. Web size.</p>
+<style>.claire3{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:16px;align-items:start;margin-top:14px}@media(max-width:760px){.claire3{grid-template-columns:1fr}}</style>
+<div class="claire3"><figure style="margin:0"><img src="img/march/nolan-dc-2026-claire-megaphone.jpg" alt="Lawrence Totimeh Jr. with a megaphone raised at the Justice for Nolan Wells march" width="801" height="1205" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--ltline)"><figcaption class="cta" style="margin-top:10px"><a class="btn ghost" href="img/march/nolan-dc-2026-claire-megaphone.jpg" download="Lawrence-Totimeh-megaphone-color.jpg" style="color:var(--ink);border-color:var(--ink)">Download (801 x 1205)</a></figcaption></figure><figure style="margin:0"><img src="img/march/nolan-dc-2026-claire-crowd.jpg" alt="Lawrence Totimeh Jr. leading chants in the crowd at the Justice for Nolan Wells march" width="1206" height="800" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--ltline)"><figcaption class="cta" style="margin-top:10px"><a class="btn ghost" href="img/march/nolan-dc-2026-claire-crowd.jpg" download="Lawrence-Totimeh-march-crowd.jpg" style="color:var(--ink);border-color:var(--ink)">Download (1206 x 800)</a></figcaption></figure><figure style="margin:0"><img src="img/march/nolan-dc-2026-claire-kohen.jpg" alt="Lawrence Totimeh Jr. on the megaphone with Justice for Nolan Wells and Justice for Kohen Wiley signs behind him" width="801" height="1205" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--ltline)"><figcaption class="cta" style="margin-top:10px"><a class="btn ghost" href="img/march/nolan-dc-2026-claire-kohen.jpg" download="Lawrence-Totimeh-march-signs.jpg" style="color:var(--ink);border-color:var(--ink)">Download (801 x 1205)</a></figcaption></figure></div></div>
+</div></section>
+
+<section class="dark" id="logo"><div class="wrap">
+<div class="sec-head rev"><div><div class="eyebrow">Logo</div><h2 style="margin-top:8px">The Agent Kodak logo</h2></div></div>
+<p class="muted rev" style="max-width:62ch">Use the white logo on dark backgrounds and the black logo on light ones. Use the all-white version on busy photos. Please don't stretch it, recolor it or add effects.</p>
+<div class="rev" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px">
+<figure style="margin:0;background:#0A0A0B;border:1px solid var(--line);padding:26px"><img src="img/logo/agent-kodak-logo-white.png" alt="Agent Kodak logo, white" loading="lazy" style="width:100%;height:auto"><figcaption class="muted" style="font-size:13px;margin-top:12px"><a href="img/logo/agent-kodak-logo-white.png" download style="color:var(--paper)">White, for dark backgrounds (PNG)</a></figcaption></figure>
+<figure style="margin:0;background:#F2EFE9;padding:26px"><img src="img/logo/agent-kodak-logo-black.png" alt="Agent Kodak logo, black" loading="lazy" style="width:100%;height:auto"><figcaption style="font-size:13px;margin-top:12px"><a href="img/logo/agent-kodak-logo-black.png" download style="color:#0A0A0B">Black, for light backgrounds (PNG)</a></figcaption></figure>
+<figure style="margin:0;background:#5a5a5e;padding:26px"><img src="img/logo/agent-kodak-logo-allwhite.png" alt="Agent Kodak logo, all white" loading="lazy" style="width:100%;height:auto"><figcaption style="font-size:13px;margin-top:12px"><a href="img/logo/agent-kodak-logo-allwhite.png" download style="color:#fff">All white, for photos and one-color print (PNG)</a></figcaption></figure>
+<figure style="margin:0;background:#0A0A0B;border:1px solid var(--line);padding:26px;text-align:center"><img src="img/logo/ak-mark-white.png" alt="AK mark" loading="lazy" style="height:150px;width:auto"><figcaption class="muted" style="font-size:13px;margin-top:12px"><a href="img/logo/ak-mark-white.png" download style="color:var(--paper)">AK mark, white</a> · <a href="img/logo/ak-mark-black.png" download style="color:var(--paper)">black</a> · <a href="img/logo/ak-profile-dark-1080.png" download style="color:var(--paper)">square profile picture</a></figcaption></figure>
+</div>
+</div></section>
+</div><div class="ak-tp" id="in-the-news" data-tab="In the news">
+<section class="dark panelbg"><div class="wrap">
+<div class="split rev" style="align-items:end;margin-bottom:44px"><h2>From Trayvon to George Floyd to Nolan Wells. <span style="color:#FF4450">The tools have grown.</span></h2>
+<p class="muted">For more than a decade, Lawrence has documented on the street and taught in the classroom. In Los Angeles on May 29, 2020, his photo led the <a href="https://enewspaper.latimes.com/infinity/article_share.aspx?guid=488bfc92-522a-47c3-af19-0da51f0909b4" target="_blank" rel="noopener">Los Angeles Times investigation</a> into police tactics at the George Floyd protests.</p></div>
+<div class="frames rev">
+<figure><img src="img/action1/image.jpg" alt="Lawrence face to face with a police line at the 2020 protests in Los Angeles" loading="lazy"><figcaption><b>Los Angeles Times</b> &middot; lead photo, May 29, 2020</figcaption></figure>
+<figure><img src="img/action2/image.jpg" alt="Lawrence marching with a raised fist, as posted by The New York Times" loading="lazy" style="object-position:50% 38%"><figcaption><b>The New York Times</b> &middot; 2020</figcaption></figure>
+<figure><img src="img/action3/image.jpg" alt="Lawrence at a police line, as aired on ESPN's First Take" loading="lazy" style="object-position:50% 40%"><figcaption><b>ESPN First Take</b> &middot; 2020</figcaption></figure>
+</div></div></section>
+</div></div>
 <script>document.querySelectorAll('.copybio').forEach(function(b){var l=b.textContent;b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('data-t')).innerText.trim();var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent=l},1800)};if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){prompt('Copy',t)})}else{prompt('Copy',t)}})});</script>
 ''' + JOIN + FOOT
 

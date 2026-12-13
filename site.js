@@ -62,6 +62,83 @@ window.AK = window.AK || {
     upd();
   }
 
+  // Show more: <div data-ak-more="3" data-ak-more-label="lessons"> shows the first 3 children, then a button.
+  $$("[data-ak-more]").forEach(function (box) {
+    var n = parseInt(box.getAttribute("data-ak-more"), 10) || 3, kids = Array.prototype.slice.call(box.children);
+    if (kids.length <= n + 1) return;
+    var extra = kids.slice(n);
+    extra.forEach(function (k) { k.classList.add("ak-more-off"); });
+    var wrap = document.createElement("div"); wrap.className = "ak-more";
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn ghost";
+    b.textContent = "Show all " + kids.length + " " + (box.getAttribute("data-ak-more-label") || "") + " (" + extra.length + " more)";
+    b.addEventListener("click", function () {
+      extra.forEach(function (k) { k.classList.remove("ak-more-off"); });
+      wrap.remove();
+      var f = extra[0].querySelector("a,button,iframe,[tabindex]"); if (f) f.focus({ preventScroll: true });
+    });
+    wrap.appendChild(b); box.parentNode.insertBefore(wrap, box.nextSibling);
+    if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el && extra.some(function (k) { return k.contains(el); })) b.click(); }
+  });
+
+  // Page tabs: <div data-ak-tabs data-label="..."> with child <div class="ak-tp" id=".." data-tab="Name">.
+  // Without JavaScript every panel shows, stacked.
+  $$("[data-ak-tabs]").forEach(function (box) {
+    var panels = $$(".ak-tp", box).filter(function (p) { return p.parentNode === box; });
+    if (panels.length < 2) return;
+    var head = $("#ak-head");
+    var bar = document.createElement("div"); bar.className = "ak-tabbar";
+    var list = document.createElement("div"); list.className = "ak-tablist";
+    list.setAttribute("role", "tablist"); list.setAttribute("aria-label", box.getAttribute("data-label") || "Page sections");
+    bar.appendChild(list); box.insertBefore(bar, panels[0]);
+    function headH() { return head ? head.offsetHeight : 0; }
+    function setTop() { bar.style.top = headH() + "px"; }
+    setTop(); window.addEventListener("resize", setTop);
+    var tabs = panels.map(function (p, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.id = "tb-" + p.id; b.textContent = p.getAttribute("data-tab");
+      b.setAttribute("role", "tab"); b.setAttribute("aria-controls", p.id);
+      p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id);
+      b.addEventListener("click", function () { show(i, false, true); });
+      list.appendChild(b);
+      if (i < panels.length - 1) {
+        var nx = document.createElement("div"); nx.className = "ak-tpnext";
+        var nb = document.createElement("button"); nb.type = "button";
+        nb.textContent = "Next: " + panels[i + 1].getAttribute("data-tab") + " →";
+        nb.addEventListener("click", function () { show(i + 1, true, true); });
+        nx.appendChild(nb); p.appendChild(nx);
+      }
+      return b;
+    });
+    function toTop() { window.scrollTo(0, box.getBoundingClientRect().top + window.pageYOffset - headH()); }
+    function show(i, focus, user) {
+      tabs.forEach(function (t, j) { var on = i === j; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; panels[j].hidden = !on; });
+      if (focus) tabs[i].focus();
+      if (user) { if (history.replaceState) history.replaceState(null, "", "#" + panels[i].id); toTop(); }
+    }
+    list.addEventListener("keydown", function (e) {
+      var i = tabs.indexOf(document.activeElement), n = tabs.length, k = -1;
+      if (i < 0) return;
+      if (e.key === "ArrowRight") k = (i + 1) % n; else if (e.key === "ArrowLeft") k = (i - 1 + n) % n;
+      else if (e.key === "Home") k = 0; else if (e.key === "End") k = n - 1;
+      if (k > -1) { e.preventDefault(); show(k, true, true); }
+    });
+    function fromHash(scroll) {
+      var id = decodeURIComponent(location.hash.slice(1)); if (!id) return false;
+      var el = document.getElementById(id); if (!el) return false;
+      for (var i = 0; i < panels.length; i++) if (panels[i] === el || panels[i].contains(el)) {
+        show(i);
+        if (scroll) { if (el === panels[i]) toTop(); else el.scrollIntoView(); }
+        return true;
+      }
+      return false;
+    }
+    if (!fromHash(true)) show(0);
+    window.addEventListener("hashchange", function () { fromHash(true); });
+    box.classList.add("ak-tabs-on");
+    window.addEventListener("beforeprint", function () { panels.forEach(function (p) { p.hidden = false; }); });
+    window.addEventListener("afterprint", function () { if (!fromHash(false)) show(0); });
+  });
+
   // Year
   $$(".ak-year").forEach(function (y) { y.textContent = new Date().getFullYear(); });
 
